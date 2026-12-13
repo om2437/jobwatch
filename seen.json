@@ -1,1 +1,100 @@
-{}
+{
+ "health": {
+  "Amazon": {
+   "fails": 1,
+   "last_total": 0
+  },
+  "Atlassian": {
+   "fails": 0,
+   "last_total": 123
+  },
+  "CRED": {
+   "fails": 0,
+   "last_total": 6
+  },
+  "Flipkart": {
+   "fails": 0,
+   "last_total": 17
+  },
+  "Goldman Sachs": {
+   "fails": 0,
+   "last_total": 20
+  },
+  "Goldman Sachs (campus, India)": {
+   "fails": 0,
+   "last_total": 1
+  },
+  "Google": {
+   "fails": 1,
+   "last_total": 0
+  },
+  "Groww": {
+   "fails": 0,
+   "last_total": 9
+  },
+  "ITC": {
+   "fails": 0,
+   "last_total": 67
+  },
+  "Meesho": {
+   "fails": 0,
+   "last_total": 26
+  },
+  "Microsoft": {
+   "fails": 0,
+   "last_total": 97
+  },
+  "Paytm": {
+   "fails": 0,
+   "last_total": 758
+  },
+  "PhonePe": {
+   "fails": 1,
+   "last_total": 0
+  },
+  "Razorpay": {
+   "fails": 0,
+   "last_total": 20
+  },
+  "Swiggy": {
+   "fails": 0,
+   "last_total": 17
+  },
+  "Uber": {
+   "fails": 0,
+   "last_total": 2
+  },
+  "Upstox": {
+   "fails": 1,
+   "last_total": 0
+  },
+  "Zerodha": {
+   "fails": 0,
+   "last_total": 53
+  }
+ },
+ "initialized": true,
+ "seen": {
+  "Atlassian|https://www.atlassian.com/collections/strategy": "2026-12-13",
+  "Goldman Sachs (campus, India)|https://higher.gs.com/roles/158687": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/166724": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/174641": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/178978": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/185869": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/187747": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/187889": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/188113": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/189298": "2026-12-13",
+  "ITC|https://itcportal.com/about-itc/sustainability/itc-s-sustainability-vision-and-strategy.html": "2026-12-13",
+  "Meesho|https://www.meesho.io/jobs/assistant-program-manager---catalog-kirana-club?id=651ffa7c-cbef-4822-b4f8-68e403b5ac2a": "2026-12-13",
+  "Meesho|https://www.meesho.io/jobs/assistant-program-manager---community-kirana-club?id=2d525344-3e5b-4a47-9af1-7629f0ffd34a": "2026-12-13",
+  "Meesho|https://www.meesho.io/jobs/assistant-program-manager---growth-kirana-club?id=081a3505-e60b-46ed-bbf8-a6a0be5a933e": "2026-12-13",
+  "Meesho|https://www.meesho.io/jobs/assistant-program-manager--customer-experience--automation-kirana-club?id=47e8e25f-1cef-44cd-b2fa-ad84ed5685f8": "2026-12-13",
+  "Meesho|https://www.meesho.io/jobs/assistant-program-manager--fulfilment--experience-strategic-initiatives--kirana-club?id=2779eb08-9997-4962-815b-c7d441759764": "2026-12-13",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4715389005": "2026-12-13",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4727236005": "2026-12-13",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4750360005": "2026-12-13",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759463005": "2026-12-13",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4760744005": "2026-12-13"
+ }
+}
