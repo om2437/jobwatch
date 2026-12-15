@@ -1,7 +1,7 @@
 {
  "health": {
   "Amazon": {
-   "fails": 2,
+   "fails": 3,
    "last_total": 0
   },
   "Atlassian": {
@@ -10,7 +10,7 @@
   },
   "CRED": {
    "fails": 0,
-   "last_total": 6
+   "last_total": 8
   },
   "Flipkart": {
    "fails": 0,
@@ -25,7 +25,7 @@
    "last_total": 1
   },
   "Google": {
-   "fails": 2,
+   "fails": 3,
    "last_total": 0
   },
   "Groww": {
@@ -33,8 +33,8 @@
    "last_total": 9
   },
   "ITC": {
-   "fails": 1,
-   "last_total": 0
+   "fails": 0,
+   "last_total": 67
   },
   "Meesho": {
    "fails": 0,
@@ -42,19 +42,19 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 99
+   "last_total": 93
   },
   "Paytm": {
    "fails": 0,
    "last_total": 758
   },
   "PhonePe": {
-   "fails": 2,
+   "fails": 3,
    "last_total": 0
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 20
+   "last_total": 24
   },
   "Swiggy": {
    "fails": 0,
@@ -65,7 +65,7 @@
    "last_total": 2
   },
   "Upstox": {
-   "fails": 2,
+   "fails": 3,
    "last_total": 0
   },
   "Zerodha": {
@@ -76,15 +76,21 @@
  "initialized": true,
  "seen": {
   "Atlassian|https://www.atlassian.com/collections/strategy": "2026-12-13",
+  "CRED|https://jobs.lever.co/cred/3872db15-6c0d-4711-ad76-85bf935ded1f": "2026-12-15",
   "Goldman Sachs (campus, India)|https://higher.gs.com/roles/158687": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/166724": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/174641": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/178978": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/184192": "2026-12-15",
+  "Goldman Sachs|https://higher.gs.com/roles/184978": "2026-12-15",
   "Goldman Sachs|https://higher.gs.com/roles/185869": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/186312": "2026-12-15",
   "Goldman Sachs|https://higher.gs.com/roles/187747": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/187889": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/188113": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/189298": "2026-12-13",
+  "Goldman Sachs|https://higher.gs.com/roles/190626": "2026-12-15",
+  "Goldman Sachs|https://higher.gs.com/roles/190627": "2026-12-15",
   "ITC|https://itcportal.com/about-itc/sustainability/itc-s-sustainability-vision-and-strategy.html": "2026-12-13",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager---catalog-kirana-club?id=651ffa7c-cbef-4822-b4f8-68e403b5ac2a": "2026-12-13",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager---community-kirana-club?id=2d525344-3e5b-4a47-9af1-7629f0ffd34a": "2026-12-13",
