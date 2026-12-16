@@ -1,12 +1,12 @@
 {
  "health": {
   "Amazon": {
-   "fails": 3,
+   "fails": 4,
    "last_total": 0
   },
   "Atlassian": {
    "fails": 0,
-   "last_total": 123
+   "last_total": 129
   },
   "CRED": {
    "fails": 0,
@@ -25,7 +25,7 @@
    "last_total": 1
   },
   "Google": {
-   "fails": 3,
+   "fails": 4,
    "last_total": 0
   },
   "Groww": {
@@ -34,7 +34,7 @@
   },
   "ITC": {
    "fails": 0,
-   "last_total": 67
+   "last_total": 61
   },
   "Meesho": {
    "fails": 0,
@@ -42,14 +42,14 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 93
+   "last_total": 96
   },
   "Paytm": {
    "fails": 0,
    "last_total": 758
   },
   "PhonePe": {
-   "fails": 3,
+   "fails": 4,
    "last_total": 0
   },
   "Razorpay": {
@@ -65,7 +65,7 @@
    "last_total": 2
   },
   "Upstox": {
-   "fails": 3,
+   "fails": 4,
    "last_total": 0
   },
   "Zerodha": {
