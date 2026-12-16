@@ -1,16 +1,20 @@
 {
  "health": {
   "Amazon": {
-   "fails": 4,
-   "last_total": 0
+   "fails": 0,
+   "last_total": 16
   },
   "Atlassian": {
    "fails": 0,
-   "last_total": 129
+   "last_total": 20
   },
   "CRED": {
    "fails": 0,
-   "last_total": 8
+   "last_total": 9
+  },
+  "FamPay": {
+   "fails": 0,
+   "last_total": 9
   },
   "Flipkart": {
    "fails": 0,
@@ -25,44 +29,60 @@
    "last_total": 1
   },
   "Google": {
-   "fails": 4,
-   "last_total": 0
+   "fails": 0,
+   "last_total": 31
   },
   "Groww": {
    "fails": 0,
-   "last_total": 9
+   "last_total": 10
+  },
+  "Hevo Data": {
+   "fails": 0,
+   "last_total": 39
   },
   "ITC": {
    "fails": 0,
-   "last_total": 61
+   "last_total": 49
+  },
+  "InMobi": {
+   "fails": 0,
+   "last_total": 65
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 26
+   "last_total": 64
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 96
+   "last_total": 24
+  },
+  "Mindtickle": {
+   "fails": 0,
+   "last_total": 18
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 758
+   "last_total": 187
   },
   "PhonePe": {
-   "fails": 4,
-   "last_total": 0
+   "fails": 0,
+   "last_total": 181
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 22
+  },
+  "Sarvam AI": {
+   "fails": 0,
+   "last_total": 45
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 17
+   "last_total": 135
   },
   "Uber": {
-   "fails": 0,
-   "last_total": 2
+   "fails": 1,
+   "last_total": 0
   },
   "Upstox": {
    "fails": 4,
@@ -71,12 +91,29 @@
   "Zerodha": {
    "fails": 0,
    "last_total": 53
+  },
+  "Zeta": {
+   "fails": 0,
+   "last_total": 32
   }
  },
  "initialized": true,
+ "last_message_date": "2026-12-17",
  "seen": {
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10456178": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10561409": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10572974": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10579607": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10589592": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10606886": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10609347": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10615631": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10630961": "2026-12-16",
   "Atlassian|https://www.atlassian.com/collections/strategy": "2026-12-13",
   "CRED|https://jobs.lever.co/cred/3872db15-6c0d-4711-ad76-85bf935ded1f": "2026-12-15",
+  "CRED|https://jobs.lever.co/cred/d35908c1-4a6f-409b-9312-75acb103d83d": "2026-12-16",
+  "FamPay|https://jobs.lever.co/fampay/811d4537-ade2-43fa-83c5-e2d07839b402": "2026-12-16",
+  "FamPay|https://jobs.lever.co/fampay/b11c81ce-fe5c-4eb6-a3e1-d268dd3ad926": "2026-12-16",
   "Goldman Sachs (campus, India)|https://higher.gs.com/roles/158687": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/166724": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/174641": "2026-12-13",
@@ -91,16 +128,110 @@
   "Goldman Sachs|https://higher.gs.com/roles/189298": "2026-12-13",
   "Goldman Sachs|https://higher.gs.com/roles/190626": "2026-12-15",
   "Goldman Sachs|https://higher.gs.com/roles/190627": "2026-12-15",
+  "Google|https://www.google.com/about/careers/applications/jobs/results/102779740242223814-technical-program-manager-product-ops-digitization": "2026-12-16",
+  "Google|https://www.google.com/about/careers/applications/jobs/results/110201277299729094-strategic-partner-development-manager-android-platforms-and-ecosystems-growth-and-business-english": "2026-12-16",
+  "Google|https://www.google.com/about/careers/applications/jobs/results/129588321587208902-product-manager-google-one-ai-upgrades": "2026-12-16",
+  "Google|https://www.google.com/about/careers/applications/jobs/results/130766823032267462-technical-program-manager-ai-products-ism-product-operations": "2026-12-16",
+  "Hevo Data|https://jobs.lever.co/hevodata/8d0ee4a7-1ecb-4129-af6b-14abc69b84e5": "2026-12-16",
+  "Hevo Data|https://jobs.lever.co/hevodata/a170b9aa-eb95-4819-bbcd-aa5e12b2c826": "2026-12-16",
+  "Hevo Data|https://jobs.lever.co/hevodata/c665b22f-6336-4ec2-88d8-4165f51d5396": "2026-12-16",
+  "Hevo Data|https://jobs.lever.co/hevodata/e5f3a222-9686-4c2d-959f-6238eab503b0": "2026-12-16",
   "ITC|https://itcportal.com/about-itc/sustainability/itc-s-sustainability-vision-and-strategy.html": "2026-12-13",
+  "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8349134": "2026-12-16",
+  "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8410724": "2026-12-16",
+  "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8410796": "2026-12-16",
+  "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8420110": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/081a3505-e60b-46ed-bbf8-a6a0be5a933e": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/1c0052a9-6664-4602-9aad-0e250d9c0980": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/2779eb08-9997-4962-815b-c7d441759764": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/2d525344-3e5b-4a47-9af1-7629f0ffd34a": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/47e8e25f-1cef-44cd-b2fa-ad84ed5685f8": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/5dca8c71-9993-438f-ad51-da3c7f4be692": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/651ffa7c-cbef-4822-b4f8-68e403b5ac2a": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/b7a70580-e63c-4ea2-a6eb-d3a7053a86a6": "2026-12-16",
+  "Meesho|https://jobs.lever.co/meesho/bb950ba6-dd50-4caf-9c52-00d5168a59a5": "2026-12-16",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager---catalog-kirana-club?id=651ffa7c-cbef-4822-b4f8-68e403b5ac2a": "2026-12-13",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager---community-kirana-club?id=2d525344-3e5b-4a47-9af1-7629f0ffd34a": "2026-12-13",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager---growth-kirana-club?id=081a3505-e60b-46ed-bbf8-a6a0be5a933e": "2026-12-13",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager--customer-experience--automation-kirana-club?id=47e8e25f-1cef-44cd-b2fa-ad84ed5685f8": "2026-12-13",
   "Meesho|https://www.meesho.io/jobs/assistant-program-manager--fulfilment--experience-strategic-initiatives--kirana-club?id=2779eb08-9997-4962-815b-c7d441759764": "2026-12-13",
+  "Microsoft|https://apply.careers.microsoft.com/careers/job/1970393557108960": "2026-12-16",
+  "Microsoft|https://apply.careers.microsoft.com/careers/job/1970393557114741": "2026-12-16",
+  "Mindtickle|https://jobs.lever.co/mindtickle/7bb05102-cc74-4b4e-b0cc-a3267a6e2af3": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/041dc595-2d0b-45d7-9729-f0ac7c0e1764": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/0df36bd7-bf94-4ab3-9457-2f937604066d": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/26a6a342-55db-4262-8e75-648bd8338fd0": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/2f6af73f-9690-4d03-acfc-5f301128712b": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/364ccee8-163f-4950-8ff5-3181a9345809": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/36be80ec-3701-4d0f-8048-7571e3bd3a56": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/3b8bca27-382f-4750-8dee-fa79f1d0a9c6": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/4c6e737e-0e89-4e06-985f-e7cb6e9481c5": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/4ee74e43-4001-457f-9ad8-f574689991d5": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/5dbd7403-b047-48e1-b433-574933914ff3": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/5e3ae6dd-e4a3-4cfc-acb7-ae8b9d030cc1": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/614d9461-12d7-4fb5-b57b-7c8d7351534c": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/6693ab3d-ac11-4251-83fd-3ecf286a4ba8": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/67578bea-cf66-490d-a8ad-a18de8d86754": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/6cee2f1c-6cae-4e46-9533-d62283f56734": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/75992181-c0d0-44e7-805a-6dddfd0fe23b": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/772f3cdd-4343-4f8d-9140-b40f3b64449a": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/7deb675f-0250-41df-9bea-033c22c6c54a": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/82d0e251-cf63-42dc-afd8-5bc26be330c7": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/861b9aba-b3d5-4c96-8ccb-7f711d3c0ab3": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/8cd8e0d0-965b-4a5b-a42b-dbc417b480ac": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/8fa6cee3-4f15-488d-b9b4-d39c60b69b09": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/a7a72070-3781-4d2d-be10-672a6e750542": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/afab6a29-2a98-4f63-8b45-f4b0aaefc1b4": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/b523c654-372b-4387-8dd4-f564cc987828": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/c173ccbe-d2ae-42f4-9cd5-72f69ff45a0f": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/c63b74c3-8a95-4126-9464-a2cc1a54eb8a": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/c6d3b167-4763-4710-921c-3c6c197742f8": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/cf1076c8-e8be-4fc4-8112-aa55051de742": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/d08cc291-90b4-47bb-8300-59cc2011b662": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/d73b511b-ae92-46f0-9aa1-ac10f2fbb84a": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/dcc0e5d5-79c9-4021-84be-a435f54c71d3": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/df935f72-9721-414e-9a3b-e20a679fef07": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/e09a1fc4-47e2-4c49-b17e-6993b958d6ef": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/f24d29df-a4ad-4991-ae78-1c5c24c63c75": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/f860267a-efbe-4b99-917c-68131e65b562": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/f9b0515d-3760-4bba-a564-74aa2b192668": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/fec8e98b-d09b-4edb-b5a9-fe04aa079a3c": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000004587": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000005116": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000005427": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000006499": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000007136": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000007939": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000008024": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000008030": "2026-12-16",
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000008530": "2026-12-16",
   "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4715389005": "2026-12-13",
   "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4727236005": "2026-12-13",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749335005": "2026-12-16",
   "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4750360005": "2026-12-13",
   "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759463005": "2026-12-13",
-  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4760744005": "2026-12-13"
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759465005": "2026-12-16",
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4760744005": "2026-12-13",
+  "Sarvam AI|https://jobs.ashbyhq.com/sarvam/c4bb3b2c-7608-4d57-8761-650b4222ac13": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001552826": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001569918": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001576652": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001585101": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001616080": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001619880": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001636362": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001637095": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001642356": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001642567": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001645344": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001645927": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001646177": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001651450": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001651674": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001651960": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001654779": "2026-12-16",
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001655076": "2026-12-16",
+  "Zeta|https://jobs.lever.co/zeta/632d6320-6db1-4504-8640-a89aed0bbd2b": "2026-12-16",
+  "Zeta|https://jobs.lever.co/zeta/dbefd5b1-cc6a-4fe6-86d8-89800acee903": "2026-12-16"
  }
 }
