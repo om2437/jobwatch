@@ -32,13 +32,17 @@ Repo → **Actions → Job watcher → Run workflow**.
 You'll get a Telegram message listing the roles that match right now, plus a
 **source check** showing ✅ / ❌ for each company.
 
-After that it runs on its own at about 8:47 am and 5:47 pm, and only messages you
-when something new appears.
+After that it runs on its own at about 8:47 am and 5:47 pm India time. You get:
+- a message whenever new matching roles appear, grouped by company with links;
+- at least one short update every day, even when nothing is new, so you know it's running;
+- a ⚠️ warning if a company's page stops working.
 
 ## Changing what it watches
 Edit `config.yaml` on GitHub (pencil icon):
 - **keywords → include / exclude** controls which titles count.
 - **companies** is the list of sites. Remove any that show ❌ for several runs, or fix their URL.
+  Companies on Greenhouse, Lever, Ashby or SmartRecruiters only need their board name
+  (see the notes at the top of the companies list).
 
 ## Good to know
 - Company websites change. If one stops working, you'll get a ⚠️ message after 3 failed runs.

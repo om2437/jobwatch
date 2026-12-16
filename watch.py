@@ -12,7 +12,7 @@ import json
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -214,10 +214,47 @@ def send(text):
             print("Telegram error:", r.status_code, r.text[:300], file=sys.stderr)
 
 
-def fmt_job(company, job):
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def short_location(loc):
+    """'Bengaluru, Karnataka, India' -> 'Bengaluru'."""
+    return clean((loc or "").split(",")[0].split("|")[0])
+
+
+def fmt_job(job):
     t = html.escape(job["title"])
-    loc = f" · {html.escape(job['location'])}" if job.get("location") else ""
-    return f"• <b>{html.escape(company)}</b>: <a href=\"{html.escape(job['url'])}\">{t}</a>{loc}"
+    loc = short_location(job.get("location"))
+    loc = f" · <i>{html.escape(loc)}</i>" if loc else ""
+    return f"  • <a href=\"{html.escape(job['url'])}\">{t}</a>{loc}"
+
+
+def build_message(headline, new_jobs, sources_ok, sources_total, failed, open_matches):
+    """One tidy Telegram update: roles grouped by company, then a short status footer."""
+    now = datetime.now(IST)
+    when = now.strftime("%a, %d %b · %I:%M %p").replace(" 0", " ")
+    lines = [f"🎯 <b>Job Watch</b> · {when}", ""]
+    if new_jobs:
+        by_company = {}
+        for company, job in new_jobs:
+            by_company.setdefault(company, []).append(job)
+        n, c = len(new_jobs), len(by_company)
+        lines.append(f"<b>{headline or '🆕'} {n} new role{'s' if n != 1 else ''}</b> at {c} compan{'ies' if c != 1 else 'y'}")
+        for company, jobs in by_company.items():
+            lines += ["", f"🏢 <b>{html.escape(company)}</b> ({len(jobs)})"]
+            lines += [fmt_job(j) for j in jobs]
+    else:
+        lines.append("☕ <b>No new roles</b> since the last check.")
+    lines += ["", "──────────"]
+    lines.append(f"📊 {open_matches} matching roles open across {sources_total} companies")
+    if failed:
+        lines.append(f"⚠️ {sources_ok}/{sources_total} sources working. Not read: " + ", ".join(html.escape(f) for f in failed))
+    else:
+        lines.append(f"✅ All {sources_total} sources working")
+    # Scheduled at 8:47 AM and 5:47 PM IST (GitHub may start a run a little late).
+    next_run = "8:47 AM" if now.hour < 8 else "5:47 PM" if now.hour < 17 else "8:47 AM tomorrow"
+    lines.append(f"⏰ Next check: {next_run}")
+    return "\n".join(lines)
 
 
 # ── main ────────────────────────────────────────────────────────────────────
@@ -251,6 +288,7 @@ def main():
             fetched[c["name"]] = ([], f"{type(e).__name__}: {str(e)[:120]}")
 
     new_jobs, report, warnings = [], [], []
+    open_matches = 0
     for c in companies:
         name = c["name"]
         jobs, err = fetched.get(name, ([], "not fetched"))
@@ -258,6 +296,7 @@ def main():
             j for j in jobs
             if (c.get("match_all") or title_matches(j["title"])) and location_ok(j.get("location"))
         ]
+        open_matches += len(matched)
         ok = err is None and len(jobs) > 0
         h = health.setdefault(name, {"fails": 0})
         h["fails"] = 0 if ok else h["fails"] + 1
@@ -274,24 +313,25 @@ def main():
 
     print("\n".join(report))
 
+    failed = [c["name"] for c in companies if health[c["name"]]["fails"] > 0]
+    total = len(companies)
+    args = dict(new_jobs=new_jobs, sources_ok=total - len(failed), sources_total=total,
+                failed=failed, open_matches=open_matches)
+    today_ist = datetime.now(IST).date().isoformat()
+
     if first_run:
-        msg = ["<b>Job watcher is live 🎯</b>", f"Currently {len(new_jobs)} matching roles:", ""]
-        msg += [fmt_job(n, j) for n, j in new_jobs[:60]]
-        if len(new_jobs) > 60:
-            msg.append(f"…and {len(new_jobs) - 60} more.")
-        msg += ["", "<b>Source check</b>"] + report
-        send("\n".join(msg))
-    else:
-        if new_jobs:
-            msg = [f"<b>🆕 {len(new_jobs)} new role{'s' if len(new_jobs) > 1 else ''}</b>", ""]
-            # Send every new role (long messages are split into several):
-            # they are all marked as seen, so any left out would never be sent.
-            msg += [fmt_job(n, j) for n, j in new_jobs]
-            send("\n".join(msg))
-        if warnings:
-            send("\n".join(warnings))
-        if manual:
-            send("<b>Manual check done</b>\n" + ("No new roles.\n\n" if not new_jobs else "") + "\n".join(report))
+        send(build_message("🚀 Job watcher is live!", **args))
+    # New roles are always sent. With nothing new, one short update a day
+    # still arrives, so you know the watcher is running.
+    sent = first_run or bool(new_jobs) or manual or state.get("last_message_date") != today_ist
+    if sent and not first_run:
+        send(build_message("🆕", **args))
+    if warnings:
+        send("\n".join(warnings))
+    if manual:
+        send("<b>🔎 Source check</b>\n" + "\n".join(html.escape(r) for r in report))
+    if sent:
+        state["last_message_date"] = today_ist
 
     SEEN_FILE.write_text(json.dumps(state, indent=1, sort_keys=True))
 
