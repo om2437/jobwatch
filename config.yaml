@@ -22,7 +22,10 @@ keywords:
     - management trainee
     - graduate trainee
     - new analyst
-    - analyst
+    - product management
+    - data analyst
+    - strategy analyst
+    - assistant program manager
   exclude:
     - senior
     - sr
@@ -36,9 +39,16 @@ keywords:
     - avp
     - engineer
     - engineering manager
+    - group product manager
     - intern
     - summer analyst
     - sales executive
+    - snr
+    - ca fresher
+    - iii
+    - underwriting
+    - controllers
+    - wealth management
 
 # Only used for Greenhouse / Lever / Ashby boards, where each job has a location.
 # A job is kept if its location contains any of these words.
@@ -59,15 +69,19 @@ locations:
 # ─────────────────────────────────────────────────────────────
 #  Companies to watch
 #
-#  type: greenhouse  -> board: the name in job-boards.greenhouse.io/<board>
-#  type: lever       -> board: the name in jobs.lever.co/<board>
-#  type: ashby       -> board: the name in jobs.ashbyhq.com/<board>
-#  type: page        -> url: the company's public job-search page (opened in a real browser)
-#                       link_pattern (optional): only links whose address matches this
-#                       match_all (optional): send every job, ignore keywords
+#  type: greenhouse       -> board: the name in job-boards.greenhouse.io/<board>
+#  type: lever            -> board: the name in jobs.lever.co/<board>
+#  type: ashby            -> board: the name in jobs.ashbyhq.com/<board>
+#  type: smartrecruiters  -> board: the name in jobs.smartrecruiters.com/<board>
+#  type: page             -> url: the company's public job-search page (opened in a real browser)
+#                            urls (instead of url): several pages, results are combined
+#                            link_pattern (optional): only links whose address matches this.
+#                              Without it, only links that look like job pages are kept
+#                              (/job/, /jobs/, /careers/details/, /positions/, /roles/ ...).
+#                            wait_ms (optional): extra time for slow pages (default 4000)
+#                            match_all (optional): send every job, ignore keywords
 #
-#  "checked" = confirmed working when this list was made.
-#  Others are best guesses; your first run's report shows which ones found jobs.
+#  All sources below were tested and read real job postings.
 # ─────────────────────────────────────────────────────────────
 companies:
 
@@ -76,87 +90,112 @@ companies:
     type: page
     url: https://higher.gs.com/results?LOCATION=Bengaluru|Hyderabad|Mumbai&page=1&sort=POSTED_DATE
     link_pattern: /roles/\d+
-    # checked
 
   - name: Goldman Sachs (campus, India)
     type: page
     url: https://higher.gs.com/campus?LOCATION=Bengaluru|Hyderabad|Mumbai&page=1&sort=POSTED_DATE
     link_pattern: /roles/\d+
     match_all: true
-    # checked
 
   - name: Google
     type: page
-    url: https://www.google.com/about/careers/applications/jobs/results?location=India&q=product%20manager
+    urls:
+      - https://www.google.com/about/careers/applications/jobs/results?location=India&q=product%20manager
+      - https://www.google.com/about/careers/applications/jobs/results?location=India&q=associate%20product%20manager
     link_pattern: jobs/results/\d+
+    wait_ms: 8000
 
   - name: Amazon
     type: page
-    url: https://www.amazon.jobs/en/search?base_query=product+manager&loc_query=India
-    link_pattern: /jobs/\d+
+    urls:
+      - https://atoz.amazon/en-us/jobs/search?q=product+manager&filters=%5B%7B%22filterName%22%3A%22country%22%2C%22filterValues%22%3A%5B%22IND%22%5D%7D%5D
+      - https://atoz.amazon/en-us/jobs/search?q=program+manager&filters=%5B%7B%22filterName%22%3A%22country%22%2C%22filterValues%22%3A%5B%22IND%22%5D%7D%5D
+    link_pattern: /jobs/job/\d+
+    wait_ms: 8000
 
   - name: Microsoft
     type: page
-    url: https://jobs.careers.microsoft.com/global/en/search?lc=India&q=product%20manager
+    urls:
+      - https://apply.careers.microsoft.com/careers?query=product%20manager&location=India&sort_by=timestamp
+      - https://apply.careers.microsoft.com/careers?query=program%20manager&location=India&sort_by=timestamp
+    link_pattern: /careers/job/\d+
+    wait_ms: 6000
 
   - name: Atlassian
     type: page
-    url: https://www.atlassian.com/company/careers/all-jobs?search=product&location=India
+    url: https://www.atlassian.com/company/careers/all-jobs?location=India
+    link_pattern: /careers/details/\d+
 
   - name: Uber
     type: page
-    url: https://www.uber.com/in/en/careers/list/?query=product&location=IND-Karnataka-Bangalore
-
-  - name: Flipkart
-    type: page
-    url: https://www.flipkartcareers.com/#!/joblist
+    urls:
+      - https://jobs.uber.com/en/jobs/?search=product+manager&location=Bangalore&radius=100&lat=12.96&lng=77.58
+      - https://jobs.uber.com/en/jobs/?search=program+manager&location=Bangalore&radius=100&lat=12.96&lng=77.58
+      - https://jobs.uber.com/en/jobs/?search=product+manager&location=Hyderabad&radius=100&lat=17.39&lng=78.49
+    link_pattern: /en/jobs/\d+
+    wait_ms: 6000
 
   - name: ITC
     type: page
-    url: https://www.itcportal.com/careers/index.aspx
+    url: https://recruitment.itcportal.com/jobs/Careers
+    link_pattern: /jobs/Careers/\d+
 
   # ── Indian tech / fintech ──
   - name: PhonePe
-    type: greenhouse
-    board: phonepe
-    # checked
+    type: smartrecruiters
+    board: PHONEPELIMITED
+
+  - name: Swiggy
+    type: smartrecruiters
+    board: SWIGGY
 
   - name: Razorpay
     type: greenhouse
     board: razorpaysoftwareprivatelimited
-    # checked
 
   - name: CRED
     type: lever
     board: cred
-    # checked
-
-  - name: Upstox
-    type: lever
-    board: upstox
-
-  - name: Zerodha
-    type: page
-    url: https://careers.zerodha.com/
 
   - name: Groww
-    type: page
-    url: https://groww.in/careers
-
-  - name: Swiggy
-    type: page
-    url: https://careers.swiggy.com/
+    type: greenhouse
+    board: groww
 
   - name: Meesho
-    type: page
-    url: https://www.meesho.io/jobs
+    type: lever
+    board: meesho
 
   - name: Paytm
-    type: page
-    url: https://paytm.com/careers
+    type: lever
+    board: paytm
 
-# To add a startup that uses Greenhouse or Lever, look at its job link
-# (e.g. jobs.lever.co/acme) and add:
+  # ── Product companies (added) ──
+  - name: Zeta
+    type: lever
+    board: zeta
+
+  - name: InMobi
+    type: greenhouse
+    board: inmobi
+
+  - name: Sarvam AI
+    type: ashby
+    board: sarvam
+
+  - name: Hevo Data
+    type: lever
+    board: hevodata
+
+  - name: FamPay
+    type: lever
+    board: fampay
+
+  - name: Mindtickle
+    type: lever
+    board: mindtickle
+
+# To add a startup that uses Greenhouse, Lever, Ashby or SmartRecruiters, look at
+# its job link (e.g. jobs.lever.co/acme) and add:
 #  - name: Acme
 #    type: lever
 #    board: acme

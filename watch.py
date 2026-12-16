@@ -14,6 +14,7 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 import requests
 import yaml
@@ -80,8 +81,68 @@ def fetch_ashby(board):
     return [{"title": j["title"], "location": j.get("location", ""), "url": j["jobUrl"]} for j in data.get("jobs", [])]
 
 
+# When a page source has no link_pattern, only links whose address looks like a
+# single job posting are kept (this drops menu, blog and "about us" links).
+JOB_URL_RE = re.compile(
+    r"/jobs?/|/careers?/details/|/positions?/|/openings?/|/roles?/|/vacanc|/requisition"
+    r"|requisition|jobid|job_id|#!/job",
+    re.I,
+)
+# Link texts that say nothing about the role; the URL slug is used instead.
+GENERIC_TEXT = {"apply", "apply now", "learn more", "view", "view job", "details", "view details", "read more", "know more"}
+
+
+def title_from_url(url):
+    """Build a title from the last part of the URL, e.g. 12345-product-manager -> Product Manager."""
+    path = url.split("?")[0].split("#")[0].rstrip("/")
+    slug = path.rsplit("/", 1)[-1]
+    slug = re.sub(r"^\d+[-_]?", "", slug)
+    words = clean(re.sub(r"[-_+]+", " ", unquote(slug)))
+    return words.title() if len(words) > 3 else ""
+
+
+def link_title(link):
+    lines = [clean(x) for x in (link.get("text") or "").split("\n") if clean(x)]
+    title = next((x for x in lines if len(x) > 3 and x.lower() not in GENERIC_TEXT), "")
+    for attr in ("aria", "title"):
+        if not title:
+            v = clean(link.get(attr))
+            v = re.sub(r"^(learn more about|apply for|view)\s+", "", v, flags=re.I)
+            if len(v) > 3 and v.lower() not in GENERIC_TEXT:
+                title = v
+    return title or title_from_url(link["href"])
+
+
+LINKS_JS = """els => els.map(e => ({
+  href: e.href,
+  text: e.innerText || e.textContent || '',
+  aria: e.getAttribute('aria-label') || '',
+  title: e.getAttribute('title') || ''
+}))"""
+
+
+def fetch_smartrecruiters(board):
+    """Public postings feed of a SmartRecruiters careers site (jobs.smartrecruiters.com/<board>)."""
+    jobs, offset = [], 0
+    while True:
+        data = get_json(f"https://api.smartrecruiters.com/v1/companies/{board}/postings?limit=100&offset={offset}")
+        for j in data.get("content", []):
+            loc = j.get("location") or {}
+            jobs.append({
+                "title": clean(j["name"]),
+                "location": loc.get("fullLocation") or loc.get("city") or "",
+                "url": f"https://jobs.smartrecruiters.com/{board}/{j['id']}",
+            })
+        offset += 100
+        if not data.get("content") or offset >= data.get("totalFound", 0):
+            return jobs
+
+
 def fetch_pages(sources):
-    """Open each public careers page in a headless browser and read its job links."""
+    """Open each public careers page in a headless browser and read its job links.
+
+    A source can have one `url` or a list of `urls`; jobs from all of them are combined.
+    """
     results = {}
     if not sources:
         return results
@@ -91,34 +152,40 @@ def fetch_pages(sources):
         browser = p.chromium.launch()
         ctx = browser.new_context(user_agent=UA, locale="en-IN", viewport={"width": 1366, "height": 2000})
         for src in sources:
-            page = ctx.new_page()
-            try:
-                page.goto(src["url"], wait_until="domcontentloaded", timeout=60_000)
+            urls = src.get("urls") or [src["url"]]
+            pat = re.compile(src["link_pattern"]) if src.get("link_pattern") else JOB_URL_RE
+            jobs, seen_urls, errors = [], set(), []
+            for url in urls:
+                page = ctx.new_page()
                 try:
-                    page.wait_for_load_state("networkidle", timeout=20_000)
-                except Exception:
-                    pass
-                page.wait_for_timeout(src.get("wait_ms", 4000))
-                links = page.eval_on_selector_all(
-                    "a[href]", "els => els.map(e => ({href: e.href, text: e.innerText || e.textContent || ''}))"
-                )
-                pat = re.compile(src["link_pattern"]) if src.get("link_pattern") else None
-                jobs, seen_urls = [], set()
-                for l in links:
-                    href = l["href"].split("#")[0] if "#!" not in l["href"] else l["href"]
-                    if pat and not pat.search(href):
-                        continue
-                    lines = [clean(x) for x in (l["text"] or "").split("\n") if clean(x)]
-                    title = next((x for x in lines if len(x) > 3), "")
-                    if not title or href in seen_urls:
-                        continue
-                    seen_urls.add(href)
-                    jobs.append({"title": title, "location": None, "url": href})
-                results[src["name"]] = (jobs, None)
-            except Exception as e:  # keep going if one site breaks
-                results[src["name"]] = ([], f"{type(e).__name__}: {str(e)[:120]}")
-            finally:
-                page.close()
+                    page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=20_000)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(src.get("wait_ms", 4000))
+                    links = page.eval_on_selector_all("a[href]", LINKS_JS)
+                    for l in links:
+                        href = l["href"] if "#!" in l["href"] else l["href"].split("#")[0]
+                        if not pat.search(href):
+                            continue
+                        # Drop the query string (search terms, tracking) when the
+                        # address still points at the job without it.
+                        short = href.split("?")[0]
+                        if "#!" not in href and pat.search(short):
+                            href = short
+                        title = link_title(l)
+                        if not title or href in seen_urls:
+                            continue
+                        seen_urls.add(href)
+                        jobs.append({"title": title, "location": None, "url": href})
+                except Exception as e:  # keep going if one page breaks
+                    errors.append(f"{type(e).__name__}: {str(e)[:120]}")
+                finally:
+                    page.close()
+            # Only report an error if every page failed.
+            err = errors[0] if errors and len(errors) == len(urls) else None
+            results[src["name"]] = (jobs, err)
         browser.close()
     return results
 
@@ -173,7 +240,12 @@ def main():
         if c["type"] == "page":
             continue
         try:
-            fn = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby}[c["type"]]
+            fn = {
+                "greenhouse": fetch_greenhouse,
+                "lever": fetch_lever,
+                "ashby": fetch_ashby,
+                "smartrecruiters": fetch_smartrecruiters,
+            }[c["type"]]
             fetched[c["name"]] = (fn(c["board"]), None)
         except Exception as e:
             fetched[c["name"]] = ([], f"{type(e).__name__}: {str(e)[:120]}")
@@ -212,7 +284,9 @@ def main():
     else:
         if new_jobs:
             msg = [f"<b>🆕 {len(new_jobs)} new role{'s' if len(new_jobs) > 1 else ''}</b>", ""]
-            msg += [fmt_job(n, j) for n, j in new_jobs[:60]]
+            # Send every new role (long messages are split into several):
+            # they are all marked as seen, so any left out would never be sent.
+            msg += [fmt_job(n, j) for n, j in new_jobs]
             send("\n".join(msg))
         if warnings:
             send("\n".join(warnings))
