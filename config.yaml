@@ -126,15 +126,6 @@ companies:
     url: https://www.atlassian.com/company/careers/all-jobs?location=India
     link_pattern: /careers/details/\d+
 
-  - name: Uber
-    type: page
-    urls:
-      - https://jobs.uber.com/en/jobs/?search=product+manager&location=Bangalore&radius=100&lat=12.96&lng=77.58
-      - https://jobs.uber.com/en/jobs/?search=program+manager&location=Bangalore&radius=100&lat=12.96&lng=77.58
-      - https://jobs.uber.com/en/jobs/?search=product+manager&location=Hyderabad&radius=100&lat=17.39&lng=78.49
-    link_pattern: /en/jobs/\d+
-    wait_ms: 10000
-
   - name: ITC
     type: page
     url: https://recruitment.itcportal.com/jobs/Careers
