@@ -37,9 +37,15 @@ EXCLUDE = _phrase_re(CONFIG["keywords"]["exclude"])
 LOCATIONS = [l.lower() for l in CONFIG.get("locations", [])]
 
 
-def title_matches(title):
-    t = title.lower()
-    return any(p.search(t) for p in INCLUDE) and not any(p.search(t) for p in EXCLUDE)
+def norm_title(title):
+    return html.unescape(title or "").replace("\u2019", "'").replace("\u2018", "'").lower()
+
+
+def title_matches(title, extra_exclude=()):
+    t = norm_title(title)
+    return (any(p.search(t) for p in INCLUDE)
+            and not any(p.search(t) for p in EXCLUDE)
+            and not any(p.search(t) for p in extra_exclude))
 
 
 def location_ok(location):
@@ -53,6 +59,45 @@ def clean(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
 
+def strip_html(s):
+    return clean(re.sub(r"<[^>]+>", " ", html.unescape(s or "")))
+
+
+# ── experience ──────────────────────────────────────────────────────────────
+# A title can say "Product Manager" for a fresher role at one company and a
+# 6-year role at another, so the job description is read too: roles that ask
+# for more than `max_experience_years` are skipped.
+MAX_YEARS = CONFIG.get("max_experience_years")
+YEARS_RE = re.compile(
+    r"(?<![\d.])(\d{1,2})(?:\.\d+)?\s*(?:\+|plus)?\s*(?:(?:-|to)\s*\d{1,2}\s*\+?\s*)?(years?|yrs?|months?)\b"
+)
+EXP_CONTEXT_RE = re.compile(r"experience|\bexp\b|work|industry|relevant|professional|background|role")
+YEARS_OF_RE = re.compile(r"\s*(?:'|\u2019)?\s*(?:of|in)\s")  # "5+ years of product management"
+NOT_EXP_RE = re.compile(r"[\s-]*(?:old|ago|history|warranty|legacy|journey|of (?:excellence|trust|history))")
+FRESHER_RE = re.compile(
+    r"\bfreshers?\b|new grad|recent grad|graduating|campus|\b20\d\d (?:batch|graduates?|pass ?outs?)\b"
+    r"|batch of 20\d\d|entry[- ]level|no prior experience"
+)
+
+
+def required_years(title, text):
+    """Smallest years of experience the job asks for: 0 for fresher roles, None if it doesn't say."""
+    for part, is_title in ((title, True), (text, False)):
+        t = (part or "").lower().replace("\u2013", "-").replace("\u2014", "-").replace("\xa0", " ")
+        for m in YEARS_RE.finditer(t):
+            n = int(m.group(1))
+            if n > 20:
+                continue
+            after, before = t[m.end(): m.end() + 45], t[max(0, m.start() - 35): m.start()]
+            if not is_title and (NOT_EXP_RE.match(after) or not (
+                    YEARS_OF_RE.match(after) or EXP_CONTEXT_RE.search(after + " " + before))):
+                continue  # e.g. "a 10 year old company", "founded 20 years ago"
+            return 0 if m.group(2).startswith("month") else n
+    if FRESHER_RE.search(f"{title} {text}".lower()):
+        return 0
+    return None
+
+
 # ── sources ─────────────────────────────────────────────────────────────────
 def get_json(url):
     r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
@@ -61,9 +106,10 @@ def get_json(url):
 
 
 def fetch_greenhouse(board):
-    data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs")
+    data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true")
     return [
-        {"title": j["title"], "location": (j.get("location") or {}).get("name", ""), "url": j["absolute_url"]}
+        {"title": j["title"], "location": (j.get("location") or {}).get("name", ""), "url": j["absolute_url"],
+         "desc": strip_html(j.get("content"))}
         for j in data.get("jobs", [])
     ]
 
@@ -71,14 +117,30 @@ def fetch_greenhouse(board):
 def fetch_lever(board):
     data = get_json(f"https://api.lever.co/v0/postings/{board}?mode=json")
     return [
-        {"title": j["text"], "location": (j.get("categories") or {}).get("location", ""), "url": j["hostedUrl"]}
+        {"title": j["text"], "location": (j.get("categories") or {}).get("location", ""), "url": j["hostedUrl"],
+         "desc": " ".join([j.get("descriptionPlain") or ""]
+                          + [strip_html(l.get("content")) for l in j.get("lists") or []]
+                          + [j.get("additionalPlain") or ""])}
         for j in data
     ]
 
 
 def fetch_ashby(board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}")
-    return [{"title": j["title"], "location": j.get("location", ""), "url": j["jobUrl"]} for j in data.get("jobs", [])]
+    return [
+        {"title": j["title"], "location": j.get("location", ""), "url": j["jobUrl"], "desc": j.get("descriptionPlain", "")}
+        for j in data.get("jobs", [])
+    ]
+
+
+def fetch_workable(board):
+    """Public jobs feed of a Workable careers page (apply.workable.com/<board>)."""
+    data = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{board}?details=true")
+    return [
+        {"title": j["title"], "location": ", ".join(x for x in (j.get("city"), j.get("country")) if x),
+         "url": j["url"], "desc": f"{j.get('experience') or ''} {strip_html(j.get('description'))}"}
+        for j in data.get("jobs", [])
+    ]
 
 
 # When a page source has no link_pattern, only links whose address looks like a
@@ -132,6 +194,7 @@ def fetch_smartrecruiters(board):
                 "title": clean(j["name"]),
                 "location": loc.get("fullLocation") or loc.get("city") or "",
                 "url": f"https://jobs.smartrecruiters.com/{board}/{j['id']}",
+                "detail_api": f"https://api.smartrecruiters.com/v1/companies/{board}/postings/{j['id']}",
             })
         offset += 100
         if not data.get("content") or offset >= data.get("totalFound", 0):
@@ -194,6 +257,40 @@ def fetch_pages(sources):
     return results
 
 
+def fill_descriptions(jobs, max_pages=40):
+    """Get the job text for roles whose list didn't include it (SmartRecruiters, careers pages)."""
+    for j in jobs:
+        if "desc" not in j and j.get("detail_api"):
+            try:
+                secs = get_json(j["detail_api"]).get("jobAd", {}).get("sections", {})
+                j["desc"] = " ".join(strip_html(v.get("text")) for v in secs.values() if isinstance(v, dict))
+            except Exception:
+                j["desc"] = ""
+    pages = [j for j in jobs if "desc" not in j][:max_pages]
+    if not pages:
+        return
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(user_agent=UA, locale="en-IN", viewport={"width": 1366, "height": 2000})
+        for j in pages:
+            page = ctx.new_page()
+            try:
+                page.goto(j["url"], wait_until="domcontentloaded", timeout=45_000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=15_000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(3000)
+                j["desc"] = page.inner_text("body")[:30_000]
+            except Exception:
+                j["desc"] = ""
+            finally:
+                page.close()
+        browser.close()
+
+
 # ── telegram ────────────────────────────────────────────────────────────────
 def send(text):
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
@@ -227,13 +324,15 @@ def short_location(loc):
 
 
 def fmt_job(job):
-    t = html.escape(job["title"])
+    t = html.escape(clean(html.unescape(job["title"])), quote=False)
     loc = short_location(job.get("location"))
     loc = f" · <i>{html.escape(loc)}</i>" if loc else ""
-    return f"  • <a href=\"{html.escape(job['url'])}\">{t}</a>{loc}"
+    y = job.get("years")
+    exp = "" if y is None else " · 🎓 fresher OK" if y == 0 else f" · {y}+ yr"
+    return f"  • <a href=\"{html.escape(job['url'])}\">{t}</a>{loc}{exp}"
 
 
-def build_message(headline, new_jobs, sources_ok, sources_total, failed, open_matches):
+def build_message(headline, new_jobs, sources_ok, sources_total, failed, open_matches, newly_skipped=0):
     """One tidy Telegram update: roles grouped by company, then a short status footer."""
     now = datetime.now(IST)
     when = now.strftime("%a, %d %b · %I:%M %p").replace(" 0", " ")
@@ -250,7 +349,9 @@ def build_message(headline, new_jobs, sources_ok, sources_total, failed, open_ma
     else:
         lines.append("☕ <b>No new roles</b> since the last check.")
     lines += ["", "──────────"]
-    lines.append(f"📊 {open_matches} matching roles open across {sources_total} companies")
+    lines.append(f"📊 {open_matches} relevant roles open across {sources_total} companies")
+    if newly_skipped:
+        lines.append(f"🧹 Left out {newly_skipped} that ask for more than {MAX_YEARS} yr{'s' if MAX_YEARS != 1 else ''} of experience")
     if failed:
         lines.append(f"⚠️ {sources_ok}/{sources_total} sources working. Not read: " + ", ".join(html.escape(f) for f in failed))
     else:
@@ -286,6 +387,7 @@ def main():
                 "lever": fetch_lever,
                 "ashby": fetch_ashby,
                 "smartrecruiters": fetch_smartrecruiters,
+                "workable": fetch_workable,
             }[c["type"]]
             fetched[c["name"]] = (fn(c["board"]), None)
         except Exception as e:
@@ -293,14 +395,16 @@ def main():
 
     new_jobs, report, warnings = [], [], []
     open_matches = 0
+    skipped = state.setdefault("skipped", {})  # roles left out for experience: key -> years
+    candidates = []
     for c in companies:
         name = c["name"]
         jobs, err = fetched.get(name, ([], "not fetched"))
+        own_exclude = _phrase_re(c.get("exclude", []))  # optional per-company excludes
         matched = [
             j for j in jobs
-            if (c.get("match_all") or title_matches(j["title"])) and location_ok(j.get("location"))
+            if (c.get("match_all") or title_matches(j["title"], own_exclude)) and location_ok(j.get("location"))
         ]
-        open_matches += len(matched)
         ok = err is None and len(jobs) > 0
         h = health.setdefault(name, {"fails": 0})
         h["fails"] = 0 if ok else h["fails"] + 1
@@ -311,16 +415,34 @@ def main():
 
         for j in matched:
             key = f"{name}|{j['url']}"
+            if key in skipped:
+                continue
+            open_matches += 1
             if key not in seen:
-                seen[key] = today
-                new_jobs.append((name, j))
+                candidates.append((name, c, j, key))
+
+    # Read the description of each new candidate and drop roles that need
+    # more experience than you have (campus / match_all sources are kept).
+    newly_skipped = 0
+    if MAX_YEARS is not None:
+        fill_descriptions([j for _, c, j, _ in candidates if not c.get("match_all")])
+    for name, c, j, key in candidates:
+        if MAX_YEARS is not None and not c.get("match_all"):
+            j["years"] = required_years(j["title"], j.get("desc", ""))
+            if j["years"] is not None and j["years"] > MAX_YEARS:
+                skipped[key] = j["years"]
+                newly_skipped += 1
+                open_matches -= 1
+                continue
+        seen[key] = today
+        new_jobs.append((name, j))
 
     print("\n".join(report))
 
     failed = [c["name"] for c in companies if health[c["name"]]["fails"] > 0]
     total = len(companies)
     args = dict(new_jobs=new_jobs, sources_ok=total - len(failed), sources_total=total,
-                failed=failed, open_matches=open_matches)
+                failed=failed, open_matches=open_matches, newly_skipped=newly_skipped)
     today_ist = datetime.now(IST).date().isoformat()
 
     if first_run:

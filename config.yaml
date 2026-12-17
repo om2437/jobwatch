@@ -49,6 +49,14 @@ keywords:
     - underwriting
     - controllers
     - wealth management
+    - ii
+    - field
+    - affiliates
+
+# The watcher also reads each new role's description. Roles that ask for more
+# years of experience than this are left out (fresher / campus roles and roles
+# that don't say are kept). Raise it to 2 to also get "2+ years" roles.
+max_experience_years: 1
 
 # Only used for Greenhouse / Lever / Ashby boards, where each job has a location.
 # A job is kept if its location contains any of these words.
@@ -73,6 +81,7 @@ locations:
 #  type: lever            -> board: the name in jobs.lever.co/<board>
 #  type: ashby            -> board: the name in jobs.ashbyhq.com/<board>
 #  type: smartrecruiters  -> board: the name in jobs.smartrecruiters.com/<board>
+#  type: workable         -> board: the name in apply.workable.com/<board>
 #  type: page             -> url: the company's public job-search page (opened in a real browser)
 #                            urls (instead of url): several pages, results are combined
 #                            link_pattern (optional): only links whose address matches this.
@@ -80,6 +89,7 @@ locations:
 #                              (/job/, /jobs/, /careers/details/, /positions/, /roles/ ...).
 #                            wait_ms (optional): extra time for slow pages (default 4000)
 #                            match_all (optional): send every job, ignore keywords
+#  Any source can also have  exclude: [words]  to skip titles for that company only.
 #
 #  All sources below were tested and read real job postings.
 # ─────────────────────────────────────────────────────────────
@@ -139,6 +149,8 @@ companies:
   - name: Swiggy
     type: smartrecruiters
     board: SWIGGY
+    exclude:            # Swiggy's "Growth Manager" roles are restaurant sales
+      - growth manager
 
   - name: Razorpay
     type: greenhouse
@@ -184,6 +196,51 @@ companies:
   - name: Mindtickle
     type: lever
     board: mindtickle
+
+  # ── Startups that hire APMs / Founder's Office (added Dec 2026) ──
+  - name: Karya
+    type: greenhouse
+    board: karya
+
+  - name: Gushwork
+    type: lever
+    board: gushwork
+
+  - name: VDO.AI (Z1 Tech)
+    type: lever
+    board: z1tech
+
+  - name: Ethos
+    type: greenhouse
+    board: ethoslife
+
+  - name: Enterpret
+    type: greenhouse
+    board: enterpret
+
+  - name: 100ms
+    type: lever
+    board: 100ms
+
+  - name: Dozee
+    type: lever
+    board: dozee
+
+  - name: Headout
+    type: ashby
+    board: headout
+
+  - name: Lokal
+    type: workable
+    board: lokal-app
+
+  - name: Freshworks
+    type: smartrecruiters
+    board: Freshworks
+
+  - name: KredX
+    type: smartrecruiters
+    board: KREDX
 
 # To add a startup that uses Greenhouse, Lever, Ashby or SmartRecruiters, look at
 # its job link (e.g. jobs.lever.co/acme) and add:

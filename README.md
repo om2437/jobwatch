@@ -40,6 +40,9 @@ After that it runs on its own at about 8:47 am and 5:47 pm India time. You get:
 ## Changing what it watches
 Edit `config.yaml` on GitHub (pencil icon):
 - **keywords → include / exclude** controls which titles count.
+- **max_experience_years** (default 1): the watcher reads each new role's description
+  and leaves out roles that ask for more experience than this. Fresher/campus roles
+  and roles that don't mention years are kept. Set it to 2 to also see "2+ years" roles.
 - **companies** is the list of sites. Remove any that show ❌ for several runs, or fix their URL.
   Companies on Greenhouse, Lever, Ashby or SmartRecruiters only need their board name
   (see the notes at the top of the companies list).
