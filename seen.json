@@ -6,7 +6,7 @@
   },
   "Atlassian": {
    "fails": 0,
-   "last_total": 20
+   "last_total": 22
   },
   "CRED": {
    "fails": 0,
@@ -46,7 +46,7 @@
   },
   "InMobi": {
    "fails": 0,
-   "last_total": 65
+   "last_total": 59
   },
   "Meesho": {
    "fails": 0,
@@ -81,7 +81,7 @@
    "last_total": 135
   },
   "Uber": {
-   "fails": 1,
+   "fails": 2,
    "last_total": 0
   },
   "Upstox": {
@@ -103,6 +103,7 @@
   "Amazon|https://atoz.amazon/en-us/jobs/job/10456178": "2026-12-16",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10561409": "2026-12-16",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10572974": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10576885": "2026-12-17",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10579607": "2026-12-16",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10589592": "2026-12-16",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10606886": "2026-12-16",
