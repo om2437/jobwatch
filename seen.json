@@ -1,5 +1,9 @@
 {
  "health": {
+  "100ms": {
+   "fails": 0,
+   "last_total": 11
+  },
   "Amazon": {
    "fails": 0,
    "last_total": 16
@@ -10,7 +14,19 @@
   },
   "CRED": {
    "fails": 0,
-   "last_total": 9
+   "last_total": 13
+  },
+  "Dozee": {
+   "fails": 0,
+   "last_total": 35
+  },
+  "Enterpret": {
+   "fails": 0,
+   "last_total": 16
+  },
+  "Ethos": {
+   "fails": 0,
+   "last_total": 74
   },
   "FamPay": {
    "fails": 0,
@@ -19,6 +35,10 @@
   "Flipkart": {
    "fails": 0,
    "last_total": 17
+  },
+  "Freshworks": {
+   "fails": 0,
+   "last_total": 113
   },
   "Goldman Sachs": {
    "fails": 0,
@@ -36,6 +56,14 @@
    "fails": 0,
    "last_total": 10
   },
+  "Gushwork": {
+   "fails": 0,
+   "last_total": 11
+  },
+  "Headout": {
+   "fails": 0,
+   "last_total": 16
+  },
   "Hevo Data": {
    "fails": 0,
    "last_total": 39
@@ -48,13 +76,25 @@
    "fails": 0,
    "last_total": 59
   },
+  "Karya": {
+   "fails": 0,
+   "last_total": 35
+  },
+  "KredX": {
+   "fails": 0,
+   "last_total": 8
+  },
+  "Lokal": {
+   "fails": 0,
+   "last_total": 69
+  },
   "Meesho": {
    "fails": 0,
-   "last_total": 64
+   "last_total": 63
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 23
   },
   "Mindtickle": {
    "fails": 0,
@@ -62,23 +102,23 @@
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 187
+   "last_total": 186
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 181
+   "last_total": 183
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 22
+   "last_total": 24
   },
   "Sarvam AI": {
    "fails": 0,
-   "last_total": 45
+   "last_total": 46
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 135
+   "last_total": 129
   },
   "Uber": {
    "fails": 2,
@@ -87,6 +127,10 @@
   "Upstox": {
    "fails": 4,
    "last_total": 0
+  },
+  "VDO.AI (Z1 Tech)": {
+   "fails": 0,
+   "last_total": 13
   },
   "Zerodha": {
    "fails": 0,
@@ -113,6 +157,7 @@
   "Atlassian|https://www.atlassian.com/collections/strategy": "2026-12-13",
   "CRED|https://jobs.lever.co/cred/3872db15-6c0d-4711-ad76-85bf935ded1f": "2026-12-15",
   "CRED|https://jobs.lever.co/cred/d35908c1-4a6f-409b-9312-75acb103d83d": "2026-12-16",
+  "Enterpret|https://job-boards.greenhouse.io/enterpret/jobs/8194486003": "2026-12-17",
   "FamPay|https://jobs.lever.co/fampay/811d4537-ade2-43fa-83c5-e2d07839b402": "2026-12-16",
   "FamPay|https://jobs.lever.co/fampay/b11c81ce-fe5c-4eb6-a3e1-d268dd3ad926": "2026-12-16",
   "Goldman Sachs (campus, India)|https://higher.gs.com/roles/158687": "2026-12-13",
@@ -133,6 +178,8 @@
   "Google|https://www.google.com/about/careers/applications/jobs/results/110201277299729094-strategic-partner-development-manager-android-platforms-and-ecosystems-growth-and-business-english": "2026-12-16",
   "Google|https://www.google.com/about/careers/applications/jobs/results/129588321587208902-product-manager-google-one-ai-upgrades": "2026-12-16",
   "Google|https://www.google.com/about/careers/applications/jobs/results/130766823032267462-technical-program-manager-ai-products-ism-product-operations": "2026-12-16",
+  "Gushwork|https://jobs.lever.co/gushwork/229de84f-34fb-45c2-9ec7-b3bb4abd0984": "2026-12-17",
+  "Headout|https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69": "2026-12-17",
   "Hevo Data|https://jobs.lever.co/hevodata/8d0ee4a7-1ecb-4129-af6b-14abc69b84e5": "2026-12-16",
   "Hevo Data|https://jobs.lever.co/hevodata/a170b9aa-eb95-4819-bbcd-aa5e12b2c826": "2026-12-16",
   "Hevo Data|https://jobs.lever.co/hevodata/c665b22f-6336-4ec2-88d8-4165f51d5396": "2026-12-16",
@@ -142,6 +189,7 @@
   "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8410724": "2026-12-16",
   "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8410796": "2026-12-16",
   "InMobi|https://job-boards.greenhouse.io/inmobi/jobs/8420110": "2026-12-16",
+  "Karya|https://job-boards.greenhouse.io/karya/jobs/5464495008": "2026-12-17",
   "Meesho|https://jobs.lever.co/meesho/081a3505-e60b-46ed-bbf8-a6a0be5a933e": "2026-12-16",
   "Meesho|https://jobs.lever.co/meesho/1c0052a9-6664-4602-9aad-0e250d9c0980": "2026-12-16",
   "Meesho|https://jobs.lever.co/meesho/2779eb08-9997-4962-815b-c7d441759764": "2026-12-16",
@@ -232,7 +280,26 @@
   "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001651960": "2026-12-16",
   "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001654779": "2026-12-16",
   "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001655076": "2026-12-16",
+  "VDO.AI (Z1 Tech)|https://jobs.lever.co/z1tech/2f1c2593-c765-4bdc-b7dd-e1cd1a3d5afb": "2026-12-17",
   "Zeta|https://jobs.lever.co/zeta/632d6320-6db1-4504-8640-a89aed0bbd2b": "2026-12-16",
   "Zeta|https://jobs.lever.co/zeta/dbefd5b1-cc6a-4fe6-86d8-89800acee903": "2026-12-16"
+ },
+ "skipped": {
+  "100ms|https://jobs.lever.co/100ms/03b1718b-a597-46f5-8178-d555f259b6bd": 3,
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10533854": 2,
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10631739": 2,
+  "Dozee|https://jobs.lever.co/dozee/060c4799-24ad-439d-ae54-d3b4d6498b9e": 3,
+  "Dozee|https://jobs.lever.co/dozee/31cc8124-cb0a-4f23-9944-f3150e00cdad": 5,
+  "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8641258002": 4,
+  "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8910546002": 4,
+  "Karya|https://job-boards.greenhouse.io/karya/jobs/5205891008": 2,
+  "Karya|https://job-boards.greenhouse.io/karya/jobs/5495379008": 3,
+  "Karya|https://job-boards.greenhouse.io/karya/jobs/5498605008": 2,
+  "Karya|https://job-boards.greenhouse.io/karya/jobs/5509650008": 4,
+  "KredX|https://jobs.smartrecruiters.com/KREDX/744000131627550": 5,
+  "Lokal|https://apply.workable.com/j/57A4F1DDC8": 2,
+  "Meesho|https://jobs.lever.co/meesho/53005159-4003-4df0-b8ae-9b4455eaf41f": 3,
+  "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4,
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762435005": 2
  }
 }
