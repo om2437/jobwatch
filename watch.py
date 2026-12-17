@@ -165,6 +165,10 @@ def fetch_pages(sources):
                         pass
                     page.wait_for_timeout(src.get("wait_ms", 4000))
                     links = page.eval_on_selector_all("a[href]", LINKS_JS)
+                    if not any(pat.search(l["href"]) for l in links):
+                        # Slow page: give it one more chance before giving up.
+                        page.wait_for_timeout(10_000)
+                        links = page.eval_on_selector_all("a[href]", LINKS_JS)
                     for l in links:
                         href = l["href"] if "#!" in l["href"] else l["href"].split("#")[0]
                         if not pat.search(href):
