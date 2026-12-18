@@ -58,7 +58,7 @@
   },
   "Gushwork": {
    "fails": 0,
-   "last_total": 11
+   "last_total": 10
   },
   "Headout": {
    "fails": 0,
@@ -106,7 +106,7 @@
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 186
+   "last_total": 187
   },
   "Razorpay": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 133
+   "last_total": 136
   },
   "Uber": {
    "fails": 2,
