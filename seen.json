@@ -14,7 +14,7 @@
   },
   "CRED": {
    "fails": 0,
-   "last_total": 13
+   "last_total": 14
   },
   "Dozee": {
    "fails": 0,
@@ -26,7 +26,7 @@
   },
   "Ethos": {
    "fails": 0,
-   "last_total": 75
+   "last_total": 74
   },
   "FamPay": {
    "fails": 0,
@@ -54,7 +54,7 @@
   },
   "Groww": {
    "fails": 0,
-   "last_total": 11
+   "last_total": 10
   },
   "Gushwork": {
    "fails": 0,
@@ -62,11 +62,11 @@
   },
   "Headout": {
    "fails": 0,
-   "last_total": 16
+   "last_total": 15
   },
   "Hevo Data": {
    "fails": 0,
-   "last_total": 41
+   "last_total": 39
   },
   "ITC": {
    "fails": 0,
@@ -74,7 +74,7 @@
   },
   "InMobi": {
    "fails": 0,
-   "last_total": 58
+   "last_total": 57
   },
   "Karya": {
    "fails": 0,
@@ -90,11 +90,11 @@
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 63
+   "last_total": 64
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 23
+   "last_total": 32
   },
   "Mindtickle": {
    "fails": 0,
@@ -102,11 +102,11 @@
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 186
+   "last_total": 188
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 185
+   "last_total": 186
   },
   "Razorpay": {
    "fails": 0,
@@ -114,11 +114,11 @@
   },
   "Sarvam AI": {
    "fails": 0,
-   "last_total": 46
+   "last_total": 45
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 132
+   "last_total": 133
   },
   "Uber": {
    "fails": 2,
@@ -130,7 +130,7 @@
   },
   "VDO.AI (Z1 Tech)": {
    "fails": 0,
-   "last_total": 13
+   "last_total": 14
   },
   "Zerodha": {
    "fails": 0,
@@ -142,10 +142,11 @@
   }
  },
  "initialized": true,
- "last_message_date": "2026-12-17",
+ "last_message_date": "2026-12-18",
  "seen": {
   "100ms|https://jobs.lever.co/100ms/03b1718b-a597-46f5-8178-d555f259b6bd": "2026-12-17",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10456178": "2026-12-16",
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10533854": "2026-12-18",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10561409": "2026-12-16",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10572974": "2026-12-16",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10576885": "2026-12-17",
@@ -179,6 +180,7 @@
   "Goldman Sachs|https://higher.gs.com/roles/190626": "2026-12-15",
   "Goldman Sachs|https://higher.gs.com/roles/190627": "2026-12-15",
   "Goldman Sachs|https://higher.gs.com/roles/190865": "2026-12-17",
+  "Goldman Sachs|https://higher.gs.com/roles/191674": "2026-12-18",
   "Google|https://www.google.com/about/careers/applications/jobs/results/102779740242223814-technical-program-manager-product-ops-digitization": "2026-12-16",
   "Google|https://www.google.com/about/careers/applications/jobs/results/110201277299729094-strategic-partner-development-manager-android-platforms-and-ecosystems-growth-and-business-english": "2026-12-16",
   "Google|https://www.google.com/about/careers/applications/jobs/results/129588321587208902-product-manager-google-one-ai-upgrades": "2026-12-16",
@@ -240,6 +242,7 @@
   "Paytm|https://jobs.lever.co/paytm/861b9aba-b3d5-4c96-8ccb-7f711d3c0ab3": "2026-12-16",
   "Paytm|https://jobs.lever.co/paytm/8cd8e0d0-965b-4a5b-a42b-dbc417b480ac": "2026-12-16",
   "Paytm|https://jobs.lever.co/paytm/8fa6cee3-4f15-488d-b9b4-d39c60b69b09": "2026-12-16",
+  "Paytm|https://jobs.lever.co/paytm/a1579930-8f2d-4046-bc7c-067a97ca8d11": "2026-12-18",
   "Paytm|https://jobs.lever.co/paytm/a7a72070-3781-4d2d-be10-672a6e750542": "2026-12-16",
   "Paytm|https://jobs.lever.co/paytm/afab6a29-2a98-4f63-8b45-f4b0aaefc1b4": "2026-12-16",
   "Paytm|https://jobs.lever.co/paytm/b523c654-372b-4387-8dd4-f564cc987828": "2026-12-16",
@@ -297,10 +300,10 @@
   "Zeta|https://jobs.lever.co/zeta/dbefd5b1-cc6a-4fe6-86d8-89800acee903": "2026-12-16"
  },
  "skipped": {
-  "Amazon|https://atoz.amazon/en-us/jobs/job/10533854": 2,
   "Dozee|https://jobs.lever.co/dozee/31cc8124-cb0a-4f23-9944-f3150e00cdad": 5,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8641258002": 4,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8910546002": 4,
+  "Google|https://www.google.com/about/careers/applications/jobs/results/86154262215566022-strategy-and-insights-manager": 5,
   "Karya|https://job-boards.greenhouse.io/karya/jobs/5509650008": 4,
   "KredX|https://jobs.smartrecruiters.com/KREDX/744000131627550": 5,
   "Meesho|https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": 4,
