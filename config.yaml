@@ -53,10 +53,11 @@ keywords:
     - field
     - affiliates
 
-# The watcher also reads each new role's description. Roles that ask for more
-# years of experience than this are left out (fresher / campus roles and roles
-# that don't say are kept).
-max_experience_years: 3
+# The watcher reads each new role's description and sorts it:
+#   🎯 For you      - asks for no experience or up to 6 months (or gives no years
+#                     and has an entry-level title such as Associate / APM / Analyst)
+#   🤞 Worth a shot - startups only: asks for under 2 years
+#   left out        - 2+ years, or a big company (big: true) asking for any experience
 
 # Only used for Greenhouse / Lever / Ashby boards, where each job has a location.
 # A job is kept if its location contains any of these words.
@@ -92,6 +93,9 @@ locations:
 #  Any source can also have:
 #    exclude: [words] / include: [words]  -> extra title keywords for that company only
 #    message: <name>                      -> send its roles in a separate Telegram message
+#    title_has: [words]                   -> keep only titles containing one of these
+#    big: true                            -> big company: only roles needing no experience
+#    stop_when_empty: true                -> with urls: stop at the first page with no new jobs
 #
 #  All sources below were tested and read real job postings.
 # ─────────────────────────────────────────────────────────────
@@ -102,6 +106,7 @@ companies:
   # At Goldman "Analyst" is the entry-level title, so it is included here only;
   # the finance excludes and the experience limit still apply.
   - name: Goldman Sachs
+    big: true
     type: page
     urls:
       - https://higher.gs.com/results?LOCATION=Bengaluru|Hyderabad|Mumbai&page=1&sort=POSTED_DATE
@@ -112,14 +117,31 @@ companies:
       - analyst
     message: Goldman Sachs
 
+  # Every page of the campus list is read; every role in India is sent
+  # (internships included), whatever its title or experience.
   - name: Goldman Sachs (campus, India)
     type: page
-    url: https://higher.gs.com/campus?LOCATION=Bengaluru|Hyderabad|Mumbai&page=1&sort=POSTED_DATE
+    urls:
+      - https://higher.gs.com/campus?&page=1&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=2&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=3&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=4&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=5&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=6&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=7&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=8&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=9&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=10&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=11&sort=RELEVANCE
+      - https://higher.gs.com/campus?&page=12&sort=RELEVANCE
+    stop_when_empty: true
     link_pattern: /roles/\d+
     match_all: true
+    title_has: [india, bengaluru, bangalore, hyderabad, mumbai, gurugram, gurgaon, delhi, pune, chennai]
     message: Goldman Sachs
 
   - name: Google
+    big: true
     type: page
     urls:
       - https://www.google.com/about/careers/applications/jobs/results?location=India&q=product%20manager
@@ -128,6 +150,7 @@ companies:
     wait_ms: 8000
 
   - name: Amazon
+    big: true
     type: page
     urls:
       - https://atoz.amazon/en-us/jobs/search?q=product+manager&filters=%5B%7B%22filterName%22%3A%22country%22%2C%22filterValues%22%3A%5B%22IND%22%5D%7D%5D
@@ -136,6 +159,7 @@ companies:
     wait_ms: 8000
 
   - name: Microsoft
+    big: true
     type: page
     urls:
       - https://apply.careers.microsoft.com/careers?query=product%20manager&location=India&sort_by=timestamp
@@ -144,52 +168,63 @@ companies:
     wait_ms: 6000
 
   - name: Atlassian
+    big: true
     type: page
     url: https://www.atlassian.com/company/careers/all-jobs?location=India
     link_pattern: /careers/details/\d+
 
   - name: ITC
+    big: true
     type: page
     url: https://recruitment.itcportal.com/jobs/Careers
     link_pattern: /jobs/Careers/\d+
 
   # ── Indian tech / fintech ──
   - name: PhonePe
+    big: true
     type: smartrecruiters
     board: PHONEPELIMITED
 
   - name: Swiggy
+    big: true
     type: smartrecruiters
     board: SWIGGY
     exclude:            # Swiggy's "Growth Manager" roles are restaurant sales
       - growth manager
 
   - name: Razorpay
+    big: true
     type: greenhouse
     board: razorpaysoftwareprivatelimited
 
   - name: CRED
+    big: true
     type: lever
     board: cred
 
   - name: Groww
+    big: true
     type: greenhouse
     board: groww
 
   - name: Meesho
+    big: true
     type: lever
     board: meesho
 
   - name: Paytm
+    big: true
     type: lever
     board: paytm
 
   # ── Product companies (added) ──
   - name: Zeta
+    big: true
     type: lever
     board: zeta
 
   - name: InMobi
+    big: true
     type: greenhouse
     board: inmobi
 
@@ -223,6 +258,7 @@ companies:
     board: z1tech
 
   - name: Ethos
+    big: true
     type: greenhouse
     board: ethoslife
 
@@ -247,6 +283,7 @@ companies:
     board: lokal-app
 
   - name: Freshworks
+    big: true
     type: smartrecruiters
     board: Freshworks
 

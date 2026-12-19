@@ -40,10 +40,9 @@ After that it runs on its own at about 8:47 am and 5:47 pm India time. You get:
 ## Changing what it watches
 Edit `config.yaml` on GitHub (pencil icon):
 - **keywords → include / exclude** controls which titles count.
-- **max_experience_years** (now 3): the watcher reads each new role's description
-  and leaves out roles that ask for more experience than this. Fresher/campus roles
-  and roles that don't mention years are kept. Each role in the message shows the
-  experience asked for, a short "↳ looking for" line from its requirements, and skill tags.
+- **For you / Worth a shot**: the watcher reads each new role's description. Roles asking for no experience (or up to 6 months) go to "🎯 For you"; startup roles asking for under 2 years go to "🤞 Worth a shot"; mark big companies with `big: true` in config.yaml.
+  Each role shows the experience asked for, a short "↳ looking for" line from its
+  requirements, and skill tags.
 - **message:** on a company sends its roles in a separate Telegram message
   (used for Goldman Sachs).
 - **companies** is the list of sites. Remove any that show ❌ for several runs, or fix their URL.

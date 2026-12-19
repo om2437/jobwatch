@@ -118,7 +118,6 @@ def looking_for(desc, max_items=2, max_len=110):
 # A title can say "Product Manager" for a fresher role at one company and a
 # 6-year role at another, so the job description is read too: roles that ask
 # for more than `max_experience_years` are skipped.
-MAX_YEARS = CONFIG.get("max_experience_years")
 YEARS_RE = re.compile(
     r"(?<![\d.])(\d{1,2})(?:\.\d+)?\s*(?:\+|plus)?\s*(?:(?:-|to)\s*\d{1,2}\s*\+?\s*)?(years?|yrs?|months?)\b"
 )
@@ -145,9 +144,34 @@ def required_years(title, text):
             if not is_title and (NOT_EXP_RE.match(after) or not (
                     line_start or YEARS_OF_RE.match(after) or EXP_CONTEXT_RE.search(after + " " + before))):
                 continue  # e.g. "a 10 year old company", "founded 20 years ago"
-            return 0 if m.group(2).startswith("month") else n
+            return n // 12 if m.group(2).startswith("month") else n  # 6 months -> 0, 18 months -> 1
     if FRESHER_RE.search(f"{title} {text}".lower()):
         return 0
+    return None
+
+
+# Titles that are clearly entry-level, for roles whose description gives no years.
+ENTRY_TITLE_RE = re.compile(
+    r"\bassociate\b(?!\s*(?:director|vice|partner|manager))|\bapm\b|analyst|trainee|junior|\bjr\b"
+    r"|graduate|new grad|fresher|entry|assistant program|campus"
+)
+
+
+LEVEL_TITLE_RE = re.compile(r"\b(?:ii|iii|iv|2|3|spm|sde ?2)\b")
+
+
+def tier(years, title, big):
+    """'for_you': asks for no experience (or up to 6 months).
+    'shot': a startup role asking for under 2 years, worth applying to.
+    None: leave it out (more experience, or a big company asking for any)."""
+    if years == 0 or (years is None and ENTRY_TITLE_RE.search(norm_title(title))):
+        return "for_you"
+    if big:
+        return None
+    if years is None and LEVEL_TITLE_RE.search(norm_title(title)):
+        return None  # "Product Manager II", "SPM": experience expected even if unstated
+    if years is None or years < 2:
+        return "shot"
     return None
 
 
@@ -272,6 +296,7 @@ def fetch_pages(sources):
             pat = re.compile(src["link_pattern"]) if src.get("link_pattern") else JOB_URL_RE
             jobs, seen_urls, errors = [], set(), []
             for url in urls:
+                before = len(jobs)
                 page = ctx.new_page()
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=60_000)
@@ -303,6 +328,8 @@ def fetch_pages(sources):
                     errors.append(f"{type(e).__name__}: {str(e)[:120]}")
                 finally:
                     page.close()
+                if src.get("stop_when_empty") and len(jobs) == before and not errors:
+                    break  # past the last results page
             # Only report an error if every page failed.
             err = errors[0] if errors and len(errors) == len(urls) else None
             results[src["name"]] = (jobs, err)
@@ -409,31 +436,30 @@ def build_separate_message(title, new_jobs):
     return "\n".join(lines)
 
 
-def build_message(headline, new_jobs, sources_ok, sources_total, failed, open_matches, newly_skipped=0,
-                  elsewhere=()):
-    """One tidy Telegram update: roles grouped by company, then a short status footer."""
+def company_blocks(new_jobs):
+    by_company = {}
+    for company, job in new_jobs:
+        by_company.setdefault(company, []).append(job)
+    lines = []
+    for company, jobs in by_company.items():
+        lines += ["", f"🏢 <b>{html.escape(company)}</b> ({len(jobs)})"]
+        lines += [fmt_job(j) for j in jobs]
+    return lines
+
+
+def when_text():
+    return datetime.now(IST).strftime("%a, %d %b · %I:%M %p").replace(" 0", " ")
+
+
+def list_message(title, intro, new_jobs):
+    return [f"{title} · {when_text()}", "", intro] + company_blocks(new_jobs)
+
+
+def status_lines(sources_ok, sources_total, failed, open_matches, newly_skipped):
     now = datetime.now(IST)
-    when = now.strftime("%a, %d %b · %I:%M %p").replace(" 0", " ")
-    lines = [f"🎯 <b>Job Watch</b> · {when}", ""]
-    if new_jobs:
-        by_company = {}
-        for company, job in new_jobs:
-            by_company.setdefault(company, []).append(job)
-        n, c = len(new_jobs), len(by_company)
-        lines.append(f"<b>{headline or '🆕'} {n} new role{'s' if n != 1 else ''}</b> at {c} compan{'ies' if c != 1 else 'y'}")
-        for company, jobs in by_company.items():
-            lines += ["", f"🏢 <b>{html.escape(company)}</b> ({len(jobs)})"]
-            lines += [fmt_job(j) for j in jobs]
-    else:
-        if elsewhere:
-            lines.append("☕ No other new roles. New ones for " + ", ".join(html.escape(e) for e in elsewhere)
-                         + " are in their own message.")
-        else:
-            lines.append("☕ <b>No new roles</b> since the last check.")
-    lines += ["", "──────────"]
-    lines.append(f"📊 {open_matches} relevant roles open across {sources_total} companies")
+    lines = ["", "──────────", f"📊 {open_matches} roles for you open across {sources_total} companies"]
     if newly_skipped:
-        lines.append(f"🧹 Left out {newly_skipped} that ask for more than {MAX_YEARS} yr{'s' if MAX_YEARS != 1 else ''} of experience")
+        lines.append(f"🧹 Left out {newly_skipped} that need more experience")
     if failed:
         lines.append(f"⚠️ {sources_ok}/{sources_total} sources working. Not read: " + ", ".join(html.escape(f) for f in failed))
     else:
@@ -441,7 +467,7 @@ def build_message(headline, new_jobs, sources_ok, sources_total, failed, open_ma
     # Scheduled at 8:47 AM and 5:47 PM IST (GitHub may start a run a little late).
     next_run = "8:47 AM" if now.hour < 8 else "5:47 PM" if now.hour < 17 else "8:47 AM tomorrow"
     lines.append(f"⏰ Next check: {next_run}")
-    return "\n".join(lines)
+    return lines
 
 
 # ── main ────────────────────────────────────────────────────────────────────
@@ -484,10 +510,12 @@ def main():
         jobs, err = fetched.get(name, ([], "not fetched"))
         own_exclude = _phrase_re(c.get("exclude", []))  # optional per-company keywords
         own_include = _phrase_re(c.get("include", []))
+        title_has = [w.lower() for w in c.get("title_has", [])]  # e.g. only India campus roles
         matched = [
             j for j in jobs
             if (c.get("match_all") or title_matches(j["title"], own_exclude, own_include))
             and location_ok(j.get("location"))
+            and (not title_has or any(w in norm_title(j["title"]) for w in title_has))
         ]
         ok = err is None and len(jobs) > 0
         h = health.setdefault(name, {"fails": 0})
@@ -499,26 +527,27 @@ def main():
 
         for j in matched:
             key = f"{name}|{j['url']}"
-            if key in skipped and MAX_YEARS is not None and skipped[key] > MAX_YEARS:
+            if key in skipped:
                 continue
-            skipped.pop(key, None)  # limit was raised: look at it again
             open_matches += 1
             if key not in seen:
                 candidates.append((name, c, j, key))
 
-    # Read the description of each new candidate and drop roles that need
-    # more experience than you have (campus / match_all sources are kept).
+    # Read the description of each new candidate and sort it into
+    # "For you" / "Worth a shot", or leave it out.
     newly_skipped = 0
-    if MAX_YEARS is not None:
-        fill_descriptions([j for _, c, j, _ in candidates if not c.get("match_all")])
+    fill_descriptions([j for _, c, j, _ in candidates if not c.get("match_all")])
     for name, c, j, key in candidates:
-        if MAX_YEARS is not None and not c.get("match_all"):
+        if c.get("match_all"):
+            j["tier"] = "for_you"
+        else:
             j["years"] = required_years(j["title"], j.get("desc", ""))
-            if j["years"] is not None and j["years"] > MAX_YEARS:
-                skipped[key] = j["years"]
-                newly_skipped += 1
-                open_matches -= 1
-                continue
+            j["tier"] = tier(j["years"], j["title"], c.get("big"))
+        if j["tier"] is None:
+            skipped[key] = j["years"] if j["years"] is not None else -1
+            newly_skipped += 1
+            open_matches -= 1
+            continue
         seen[key] = today
         new_jobs.append((name, j))
         j["_message"] = c.get("message")  # companies with "message:" get their own Telegram message
@@ -527,29 +556,44 @@ def main():
 
     failed = [c["name"] for c in companies if health[c["name"]]["fails"] > 0]
     total = len(companies)
-    args = dict(new_jobs=new_jobs, sources_ok=total - len(failed), sources_total=total,
-                failed=failed, open_matches=open_matches, newly_skipped=newly_skipped)
+    footer = status_lines(total - len(failed), total, failed, open_matches, newly_skipped)
     today_ist = datetime.now(IST).date().isoformat()
+    daily_due = state.get("last_message_date") != today_ist
 
     # Companies with "message: <name>" in config.yaml (e.g. Goldman Sachs) are
-    # sent in their own message, so they don't get mixed into the main list.
+    # sent in their own message, so they don't get mixed into the main lists.
     separate = {}
     for n, j in new_jobs:
         if j.get("_message"):
             separate.setdefault(j["_message"], []).append((n, j))
     main_jobs = [(n, j) for n, j in new_jobs if not j.get("_message")]
-    args["new_jobs"] = main_jobs
-    args["elsewhere"] = list(separate)
+    for_you = [(n, j) for n, j in main_jobs if j["tier"] == "for_you"]
+    shot = [(n, j) for n, j in main_jobs if j["tier"] == "shot"]
 
-    # New roles are always sent. With nothing new, one short update a day
-    # still arrives, so you know the watcher is running.
-    sent = first_run or bool(new_jobs) or manual or state.get("last_message_date") != today_ist
-    if first_run:
-        send(build_message("🚀 Job watcher is live!", **args))
-    elif sent and (main_jobs or not separate or manual or state.get("last_message_date") != today_ist):
-        send(build_message("🆕", **args))
+    messages = []
+    if for_you:
+        k = len(for_you)
+        messages.append(list_message(
+            "🎯 <b>For you</b>",
+            f"<b>{k} new role{'s' if k != 1 else ''}</b> that ask for no experience (or up to 6 months)", for_you))
+    if shot:
+        k = len(shot)
+        messages.append(list_message(
+            "🤞 <b>Worth a shot</b>",
+            f"<b>{k} startup role{'s' if k != 1 else ''}</b> asking for under 2 years of experience", shot))
+    if not messages and (first_run or manual or daily_due):
+        # Nothing new: still one short update a day, so you know it's running.
+        note = "☕ <b>No new roles for you</b> since the last check."
+        if separate:
+            note = "☕ No other new roles. " + ", ".join(html.escape(e) for e in separate) + " has its own message."
+        messages.append([f"🔔 <b>Job Watch</b> · {when_text()}", "", note])
+    if messages:
+        messages[-1] += footer
+    for m in messages:
+        send("\n".join(m))
     for title, jobs in separate.items():
         send(build_separate_message(title, jobs))
+    sent = bool(messages or separate)
     if warnings:
         send("\n".join(warnings))
     if manual:
