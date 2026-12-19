@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Job watcher.
+"""Job Watch: entry-level job alerts on Telegram.
 
-Checks the careers pages listed in config.yaml, finds roles whose titles match
-your keywords, and sends the NEW ones to Telegram. Remembers what it has already
-sent in seen.json so you never get the same job twice.
+Reads the job boards and careers pages listed in config.yaml, keeps titles that
+match your keywords, reads each new role's description to find the experience it
+asks for, and sends the roles you can realistically get to Telegram:
+"For you" (no experience or up to 6 months) and "Worth a shot" (startups, under
+2 years). seen.json remembers what was already sent.
 
-Run locally:  python watch.py          (prints instead of sending if Telegram isn't set)
+Run locally:  python watch.py   (prints the messages if Telegram isn't set)
+Tests:        python -m pytest -q
 """
 import html
 import json
