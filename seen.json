@@ -46,7 +46,7 @@
   },
   "Goldman Sachs (campus, India)": {
    "fails": 0,
-   "last_total": 1
+   "last_total": 142
   },
   "Google": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 136
+   "last_total": 137
   },
   "Uber": {
    "fails": 2,
