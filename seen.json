@@ -14,7 +14,7 @@
   },
   "CRED": {
    "fails": 0,
-   "last_total": 14
+   "last_total": 16
   },
   "Dozee": {
    "fails": 0,
@@ -26,7 +26,7 @@
   },
   "Ethos": {
    "fails": 0,
-   "last_total": 74
+   "last_total": 73
   },
   "FamPay": {
    "fails": 0,
@@ -41,16 +41,16 @@
    "last_total": 116
   },
   "Goldman Sachs": {
-   "fails": 0,
-   "last_total": 60
+   "fails": 1,
+   "last_total": 0
   },
   "Goldman Sachs (campus, India)": {
-   "fails": 0,
-   "last_total": 142
+   "fails": 1,
+   "last_total": 0
   },
   "Google": {
    "fails": 0,
-   "last_total": 31
+   "last_total": 30
   },
   "Groww": {
    "fails": 0,
@@ -74,7 +74,7 @@
   },
   "InMobi": {
    "fails": 0,
-   "last_total": 56
+   "last_total": 54
   },
   "Karya": {
    "fails": 0,
@@ -86,15 +86,15 @@
   },
   "Lokal": {
    "fails": 0,
-   "last_total": 70
+   "last_total": 67
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 64
+   "last_total": 63
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 31
+   "last_total": 25
   },
   "Mindtickle": {
    "fails": 0,
@@ -106,11 +106,11 @@
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 188
+   "last_total": 190
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 22
   },
   "Sarvam AI": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 138
+   "last_total": 137
   },
   "Uber": {
    "fails": 2,
@@ -142,7 +142,7 @@
   }
  },
  "initialized": true,
- "last_message_date": "2026-12-20",
+ "last_message_date": "2026-12-21",
  "seen": {
   "100ms|https://jobs.lever.co/100ms/03b1718b-a597-46f5-8178-d555f259b6bd": "2026-12-17",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10456178": "2026-12-16",
