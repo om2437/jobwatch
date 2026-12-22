@@ -18,7 +18,7 @@
   },
   "Dozee": {
    "fails": 0,
-   "last_total": 33
+   "last_total": 38
   },
   "Enterpret": {
    "fails": 0,
@@ -26,7 +26,7 @@
   },
   "Ethos": {
    "fails": 0,
-   "last_total": 73
+   "last_total": 74
   },
   "FamPay": {
    "fails": 0,
@@ -46,11 +46,11 @@
   },
   "Goldman Sachs (campus, India)": {
    "fails": 0,
-   "last_total": 143
+   "last_total": 142
   },
   "Google": {
    "fails": 0,
-   "last_total": 29
+   "last_total": 28
   },
   "Groww": {
    "fails": 0,
@@ -74,7 +74,7 @@
   },
   "InMobi": {
    "fails": 0,
-   "last_total": 54
+   "last_total": 53
   },
   "Karya": {
    "fails": 0,
@@ -86,7 +86,7 @@
   },
   "Lokal": {
    "fails": 0,
-   "last_total": 67
+   "last_total": 66
   },
   "Meesho": {
    "fails": 0,
@@ -94,7 +94,7 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 30
+   "last_total": 22
   },
   "Mindtickle": {
    "fails": 0,
@@ -102,7 +102,7 @@
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 187
+   "last_total": 185
   },
   "PhonePe": {
    "fails": 0,
@@ -110,7 +110,7 @@
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 27
+   "last_total": 24
   },
   "Sarvam AI": {
    "fails": 0,
@@ -129,8 +129,8 @@
    "last_total": 0
   },
   "VDO.AI (Z1 Tech)": {
-   "fails": 1,
-   "last_total": 0
+   "fails": 0,
+   "last_total": 14
   },
   "Zerodha": {
    "fails": 0,
@@ -142,7 +142,7 @@
   }
  },
  "initialized": true,
- "last_message_date": "2026-12-22",
+ "last_message_date": "2026-12-23",
  "seen": {
   "100ms|https://jobs.lever.co/100ms/03b1718b-a597-46f5-8178-d555f259b6bd": "2026-12-17",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10456178": "2026-12-16",
@@ -304,6 +304,7 @@
   "Dozee|https://jobs.lever.co/dozee/31cc8124-cb0a-4f23-9944-f3150e00cdad": 5,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8641258002": 4,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8910546002": 4,
+  "Google|https://www.google.com/about/careers/applications/jobs/results/74246624301195974-product-manager-agentic-customer-engagement": 3,
   "Google|https://www.google.com/about/careers/applications/jobs/results/86154262215566022-strategy-and-insights-manager": 5,
   "Google|https://www.google.com/about/careers/applications/jobs/results/97298435333333702-product-manager-payments-risk-management": 3,
   "Karya|https://job-boards.greenhouse.io/karya/jobs/5509650008": 4,
@@ -311,6 +312,7 @@
   "Meesho|https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": 4,
   "Paytm|https://jobs.lever.co/paytm/ad86b3f8-98f6-4bbe-b36e-46bd33308f0a": 3,
   "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4,
-  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000009040": 2
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000009040": 2,
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001668925": 1
  }
 }
