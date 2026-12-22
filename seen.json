@@ -30,7 +30,7 @@
   },
   "FamPay": {
    "fails": 0,
-   "last_total": 9
+   "last_total": 8
   },
   "Flipkart": {
    "fails": 0,
@@ -46,7 +46,7 @@
   },
   "Goldman Sachs (campus, India)": {
    "fails": 0,
-   "last_total": 142
+   "last_total": 143
   },
   "Google": {
    "fails": 0,
@@ -54,7 +54,7 @@
   },
   "Groww": {
    "fails": 0,
-   "last_total": 10
+   "last_total": 8
   },
   "Gushwork": {
    "fails": 0,
@@ -74,7 +74,7 @@
   },
   "InMobi": {
    "fails": 0,
-   "last_total": 55
+   "last_total": 54
   },
   "Karya": {
    "fails": 0,
@@ -90,11 +90,11 @@
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 63
+   "last_total": 62
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 30
   },
   "Mindtickle": {
    "fails": 0,
@@ -102,15 +102,15 @@
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 188
+   "last_total": 187
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 189
+   "last_total": 186
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 27
   },
   "Sarvam AI": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 138
+   "last_total": 133
   },
   "Uber": {
    "fails": 2,
@@ -129,8 +129,8 @@
    "last_total": 0
   },
   "VDO.AI (Z1 Tech)": {
-   "fails": 0,
-   "last_total": 14
+   "fails": 1,
+   "last_total": 0
   },
   "Zerodha": {
    "fails": 0,
@@ -310,6 +310,7 @@
   "KredX|https://jobs.smartrecruiters.com/KREDX/744000131627550": 5,
   "Meesho|https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": 4,
   "Paytm|https://jobs.lever.co/paytm/ad86b3f8-98f6-4bbe-b36e-46bd33308f0a": 3,
-  "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4
+  "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4,
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000009040": 2
  }
 }
