@@ -30,7 +30,7 @@
   },
   "FamPay": {
    "fails": 0,
-   "last_total": 8
+   "last_total": 9
   },
   "Flipkart": {
    "fails": 0,
@@ -46,7 +46,7 @@
   },
   "Goldman Sachs (campus, India)": {
    "fails": 0,
-   "last_total": 142
+   "last_total": 143
   },
   "Google": {
    "fails": 0,
@@ -66,7 +66,7 @@
   },
   "Hevo Data": {
    "fails": 0,
-   "last_total": 39
+   "last_total": 38
   },
   "ITC": {
    "fails": 0,
@@ -90,11 +90,11 @@
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 62
+   "last_total": 63
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 22
+   "last_total": 28
   },
   "Mindtickle": {
    "fails": 0,
@@ -106,15 +106,15 @@
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 186
+   "last_total": 185
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 23
   },
   "Sarvam AI": {
    "fails": 0,
-   "last_total": 46
+   "last_total": 47
   },
   "Swiggy": {
    "fails": 0,
@@ -309,6 +309,7 @@
   "Google|https://www.google.com/about/careers/applications/jobs/results/97298435333333702-product-manager-payments-risk-management": 3,
   "Karya|https://job-boards.greenhouse.io/karya/jobs/5509650008": 4,
   "KredX|https://jobs.smartrecruiters.com/KREDX/744000131627550": 5,
+  "Meesho|https://jobs.lever.co/meesho/9205b29b-1f94-46b9-93b9-585cb0aebcd9": 4,
   "Meesho|https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": 4,
   "Paytm|https://jobs.lever.co/paytm/ad86b3f8-98f6-4bbe-b36e-46bd33308f0a": 3,
   "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4,
