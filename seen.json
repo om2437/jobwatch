@@ -26,7 +26,7 @@
   },
   "Ethos": {
    "fails": 0,
-   "last_total": 74
+   "last_total": 75
   },
   "FamPay": {
    "fails": 0,
@@ -62,7 +62,7 @@
   },
   "Headout": {
    "fails": 0,
-   "last_total": 15
+   "last_total": 16
   },
   "Hevo Data": {
    "fails": 0,
@@ -74,7 +74,7 @@
   },
   "InMobi": {
    "fails": 0,
-   "last_total": 54
+   "last_total": 55
   },
   "Karya": {
    "fails": 0,
@@ -86,7 +86,7 @@
   },
   "Lokal": {
    "fails": 0,
-   "last_total": 67
+   "last_total": 69
   },
   "Meesho": {
    "fails": 0,
@@ -94,23 +94,23 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 28
+   "last_total": 27
   },
   "Mindtickle": {
    "fails": 0,
-   "last_total": 18
+   "last_total": 17
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 186
+   "last_total": 188
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 185
+   "last_total": 186
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 23
+   "last_total": 21
   },
   "Sarvam AI": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 133
+   "last_total": 130
   },
   "Uber": {
    "fails": 2,
@@ -138,7 +138,7 @@
   },
   "Zeta": {
    "fails": 0,
-   "last_total": 30
+   "last_total": 31
   }
  },
  "initialized": true,
@@ -304,6 +304,7 @@
   "Dozee|https://jobs.lever.co/dozee/31cc8124-cb0a-4f23-9944-f3150e00cdad": 5,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8641258002": 4,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8910546002": 4,
+  "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8997444002": 2,
   "Google|https://www.google.com/about/careers/applications/jobs/results/74246624301195974-product-manager-agentic-customer-engagement": 3,
   "Google|https://www.google.com/about/careers/applications/jobs/results/86154262215566022-strategy-and-insights-manager": 5,
   "Google|https://www.google.com/about/careers/applications/jobs/results/97298435333333702-product-manager-payments-risk-management": 3,
@@ -311,8 +312,11 @@
   "KredX|https://jobs.smartrecruiters.com/KREDX/744000131627550": 5,
   "Meesho|https://jobs.lever.co/meesho/9205b29b-1f94-46b9-93b9-585cb0aebcd9": 4,
   "Meesho|https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": 4,
+  "Meesho|https://jobs.lever.co/meesho/e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a": 4,
+  "Paytm|https://jobs.lever.co/paytm/54bf71dc-4496-4d3d-a6db-24d7e71f54b9": 2,
   "Paytm|https://jobs.lever.co/paytm/ad86b3f8-98f6-4bbe-b36e-46bd33308f0a": 3,
   "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4,
+  "Paytm|https://jobs.lever.co/paytm/ebb76d2d-56a4-44b1-ad2d-861bf926ce49": 5,
   "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000009040": 2,
   "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001668925": 1
  }
