@@ -94,7 +94,7 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 27
+   "last_total": 20
   },
   "Mindtickle": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 124
+   "last_total": 121
   },
   "Uber": {
    "fails": 2,
