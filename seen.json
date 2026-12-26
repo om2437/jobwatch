@@ -62,7 +62,7 @@
   },
   "Headout": {
    "fails": 0,
-   "last_total": 16
+   "last_total": 15
   },
   "Hevo Data": {
    "fails": 0,
@@ -94,7 +94,7 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 20
+   "last_total": 27
   },
   "Mindtickle": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 121
+   "last_total": 122
   },
   "Uber": {
    "fails": 2,
