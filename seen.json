@@ -21,8 +21,8 @@
    "last_total": 39
   },
   "Enterpret": {
-   "fails": 0,
-   "last_total": 16
+   "fails": 1,
+   "last_total": 0
   },
   "Ethos": {
    "fails": 0,
@@ -50,7 +50,7 @@
   },
   "Google": {
    "fails": 0,
-   "last_total": 28
+   "last_total": 30
   },
   "Groww": {
    "fails": 0,
@@ -58,7 +58,7 @@
   },
   "Gushwork": {
    "fails": 0,
-   "last_total": 10
+   "last_total": 9
   },
   "Headout": {
    "fails": 0,
@@ -86,19 +86,19 @@
   },
   "Lokal": {
    "fails": 0,
-   "last_total": 69
+   "last_total": 68
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 63
+   "last_total": 62
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 27
+   "last_total": 34
   },
   "Mindtickle": {
    "fails": 0,
-   "last_total": 17
+   "last_total": 16
   },
   "Paytm": {
    "fails": 0,
@@ -106,19 +106,19 @@
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 186
+   "last_total": 187
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 19
+   "last_total": 24
   },
   "Sarvam AI": {
    "fails": 0,
-   "last_total": 47
+   "last_total": 50
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 122
+   "last_total": 121
   },
   "Uber": {
    "fails": 2,
@@ -142,7 +142,7 @@
   }
  },
  "initialized": true,
- "last_message_date": "2026-12-27",
+ "last_message_date": "2026-12-28",
  "seen": {
   "100ms|https://jobs.lever.co/100ms/03b1718b-a597-46f5-8178-d555f259b6bd": "2026-12-17",
   "Amazon|https://atoz.amazon/en-us/jobs/job/10456178": "2026-12-16",
