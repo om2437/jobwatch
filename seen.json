@@ -14,15 +14,15 @@
   },
   "CRED": {
    "fails": 0,
-   "last_total": 15
+   "last_total": 12
   },
   "Dozee": {
    "fails": 0,
    "last_total": 39
   },
   "Enterpret": {
-   "fails": 2,
-   "last_total": 0
+   "fails": 0,
+   "last_total": 16
   },
   "Ethos": {
    "fails": 0,
@@ -86,11 +86,11 @@
   },
   "Lokal": {
    "fails": 0,
-   "last_total": 66
+   "last_total": 67
   },
   "Meesho": {
    "fails": 0,
-   "last_total": 63
+   "last_total": 62
   },
   "Microsoft": {
    "fails": 0,
@@ -106,19 +106,19 @@
   },
   "PhonePe": {
    "fails": 0,
-   "last_total": 187
+   "last_total": 186
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 24
+   "last_total": 25
   },
   "Sarvam AI": {
    "fails": 0,
-   "last_total": 50
+   "last_total": 47
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 124
+   "last_total": 121
   },
   "Uber": {
    "fails": 2,
@@ -301,6 +301,7 @@
   "Zeta|https://jobs.lever.co/zeta/dbefd5b1-cc6a-4fe6-86d8-89800acee903": "2026-12-16"
  },
  "skipped": {
+  "Amazon|https://atoz.amazon/en-us/jobs/job/10636662": 3,
   "Dozee|https://jobs.lever.co/dozee/31cc8124-cb0a-4f23-9944-f3150e00cdad": 5,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8641258002": 4,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8910546002": 4,
@@ -310,6 +311,7 @@
   "Google|https://www.google.com/about/careers/applications/jobs/results/97298435333333702-product-manager-payments-risk-management": 3,
   "Karya|https://job-boards.greenhouse.io/karya/jobs/5509650008": 4,
   "KredX|https://jobs.smartrecruiters.com/KREDX/744000131627550": 5,
+  "Lokal|https://apply.workable.com/j/CD0EE1FF64": 2,
   "Meesho|https://jobs.lever.co/meesho/9205b29b-1f94-46b9-93b9-585cb0aebcd9": 4,
   "Meesho|https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": 4,
   "Meesho|https://jobs.lever.co/meesho/e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a": 4,
@@ -318,6 +320,10 @@
   "Paytm|https://jobs.lever.co/paytm/d472ed24-43e2-4ca5-99b4-bbe919f006e8": 4,
   "Paytm|https://jobs.lever.co/paytm/ebb76d2d-56a4-44b1-ad2d-861bf926ce49": 5,
   "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000009040": 2,
-  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001668925": 1
+  "PhonePe|https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000009395": 7,
+  "Razorpay|https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4767351005": 4,
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001668925": 1,
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001675199": -1,
+  "Swiggy|https://jobs.smartrecruiters.com/SWIGGY/6000000001675277": -1
  }
 }
