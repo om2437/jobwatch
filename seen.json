@@ -46,11 +46,11 @@
   },
   "Goldman Sachs (campus, India)": {
    "fails": 0,
-   "last_total": 143
+   "last_total": 132
   },
   "Google": {
    "fails": 0,
-   "last_total": 30
+   "last_total": 31
   },
   "Groww": {
    "fails": 0,
@@ -66,7 +66,7 @@
   },
   "Hevo Data": {
    "fails": 0,
-   "last_total": 39
+   "last_total": 38
   },
   "ITC": {
    "fails": 0,
@@ -94,7 +94,7 @@
   },
   "Microsoft": {
    "fails": 0,
-   "last_total": 29
+   "last_total": 28
   },
   "Mindtickle": {
    "fails": 0,
@@ -102,7 +102,7 @@
   },
   "Paytm": {
    "fails": 0,
-   "last_total": 187
+   "last_total": 189
   },
   "PhonePe": {
    "fails": 0,
@@ -110,7 +110,7 @@
   },
   "Razorpay": {
    "fails": 0,
-   "last_total": 18
+   "last_total": 16
   },
   "Sarvam AI": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 120
+   "last_total": 122
   },
   "Uber": {
    "fails": 2,
@@ -309,6 +309,7 @@
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8910546002": 4,
   "Ethos|https://job-boards.greenhouse.io/ethoslife/jobs/8997444002": 2,
   "Google|https://www.google.com/about/careers/applications/jobs/results/74246624301195974-product-manager-agentic-customer-engagement": 3,
+  "Google|https://www.google.com/about/careers/applications/jobs/results/83763125072863942-program-manager-ii-business-systems-google-cloud": 5,
   "Google|https://www.google.com/about/careers/applications/jobs/results/86154262215566022-strategy-and-insights-manager": 5,
   "Google|https://www.google.com/about/careers/applications/jobs/results/97298435333333702-product-manager-payments-risk-management": 3,
   "Karya|https://job-boards.greenhouse.io/karya/jobs/5509650008": 4,
