@@ -21,8 +21,8 @@
    "last_total": 39
   },
   "Enterpret": {
-   "fails": 0,
-   "last_total": 16
+   "fails": 1,
+   "last_total": 0
   },
   "Ethos": {
    "fails": 0,
@@ -118,7 +118,7 @@
   },
   "Swiggy": {
    "fails": 0,
-   "last_total": 122
+   "last_total": 123
   },
   "Uber": {
    "fails": 2,
